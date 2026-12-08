@@ -304,11 +304,12 @@ reindex();
 function ej(id){return EJ[id]||{id,n:'(ejercicio borrado)',g:'otro',t:'peso'}}
 function dep(id){return DEP[id]||{id,n:'(deporte borrado)',e:'❔'}}
 function nomGrupo(g){return NG[g]||'Otro'}
-function guardar(){D._ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){toast('⚠️ No se pudo guardar: '+e.message)}idbSet('kv','db',D).catch(()=>{});programarCarpeta();marcarEstado()}
+function guardar(){D._ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){toast('⚠️ No se pudo guardar: '+e.message)}idbSet('kv','db',D).catch(()=>{});programarCarpeta();programarDrive();marcarEstado()}
 
 let _idb;
 function idb(){return _idb||(_idb=new Promise((res,rej)=>{const r=indexedDB.open('mientreno',1);r.onupgradeneeded=()=>{const d=r.result;['kv','fotos'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
-function idbReq(st,mode,fn){return idb().then(d=>new Promise((res,rej)=>{const t=d.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+function idbReq(st,mode,fn){return conTiempo(idbReq0(st,mode,fn),4000).catch(e=>{if(e.message==='tiempo')_idb=null;throw e})}
+function idbReq0(st,mode,fn){return idb().then(d=>new Promise((res,rej)=>{const t=d.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
 function idbGet(st,k){return idbReq(st,'readonly',s=>s.get(k))}
 function idbSet(st,k,v){return idbReq(st,'readwrite',s=>s.put(v,k))}
 function idbDel(st,k){return idbReq(st,'readwrite',s=>s.delete(k))}
@@ -365,7 +366,7 @@ function calActividad(sem){const t=hoy();const dow=(pf(t).getDay()+6)%7;const in
  for(let d=0;d<7;d++){h+=`<span class="cd">${DIASX[SEM[d]]}</span>`;for(let w=0;w<sem;w++){const f=addD(ini,w*7+d);if(f>t){h+='<i class="fu"></i>';continue}const g=gd.has(f),a=ad.has(f);h+=`<i class="${g&&a?'ga':g?'g':a?'a':''}${f===t?' hoy':''}" onclick="infoDia('${f}')" title="${fCorta(f)}"></i>`}}
  return h+`</div><div class="leg"><span><i style="background:var(--gym)"></i>Gimnasio</span><span><i style="background:var(--dep)"></i>Otra actividad</span><span><i style="background:linear-gradient(135deg,var(--gym) 50%,var(--dep) 50%)"></i>Las dos</span><span><i style="background:var(--line)"></i>Descanso</span></div>`}
 function infoDia(f){const s=sesionDe(f);const p=[];if(s&&s.items.length)p.push('🏋️ '+[...new Set(s.items.map(i=>nomGrupo(ej(i.ej).g)))].join(', '));D.actividades.filter(a=>a.f===f).forEach(a=>p.push(dep(a.dep).e+' '+dep(a.dep).n+(a.min?' '+a.min+' min':'')));toast(cap(fLarga(f))+': '+(p.join(' · ')||'descanso'))}
-function avisoRespaldo(){const n=D.gym.length+D.actividades.length+D.mediciones.length+D.suplementos.length;if(n<3)return '';if(H&&HOK)return '';if(H&&!HOK&&'showDirectoryPicker' in window)return 'La carpeta de respaldo necesita permiso otra vez. Tocá acá.';const ult=Math.max(META.zipTs||0,META.carpetaTs||0);const dias=ult?Math.floor((Date.now()-ult)/864e5):null;if(dias!==null&&dias<7)return '';return dias===null?'Todavía no hiciste ningún respaldo. Tocá acá para elegir la carpeta.':'Hace '+dias+' días que no hacés un respaldo. Tocá acá.'}
+function avisoRespaldo(){const n=D.gym.length+D.actividades.length+D.mediciones.length+D.suplementos.length;if(n<3)return '';if(driveOn())return META.driveTs&&Date.now()-META.driveTs>3*864e5?'Hace '+Math.floor((Date.now()-META.driveTs)/864e5)+' días que no se puede guardar en tu Drive. Tocá acá.':'';if(H&&HOK)return '';if(H&&!HOK&&'showDirectoryPicker' in window)return 'La carpeta de respaldo necesita permiso otra vez. Tocá acá.';const ult=Math.max(META.zipTs||0,META.carpetaTs||0);const dias=ult?Math.floor((Date.now()-ult)/864e5):null;if(dias!==null&&dias<7)return '';return dias===null?'Todavía no hay copia en tu Drive. Tocá acá para conectarlo.':'Hace '+dias+' días que no hacés un respaldo. Tocá acá.'}
 
 /* ---------- GIMNASIO ---------- */
 function sesionDe(f){return D.gym.find(s=>s.f===f)}
@@ -621,7 +622,7 @@ function drawLine(el,pts,o){if(!el)return;if(pts.length<2){el.innerHTML=`<div cl
 /* ---------- RESPALDO ---------- */
 let H=null,HOK=false,PEND=false,TCARP;
 const SOPORTA_CARPETA='showDirectoryPicker' in window;
-async function initCarpeta(){if(!SOPORTA_CARPETA)return;try{H=await idbGet('kv','carpeta')}catch(e){H=null}if(H){try{HOK=(await H.queryPermission({mode:'readwrite'}))==='granted'}catch(e){HOK=false}}marcarEstado();if(HOK)programarCarpeta(800)}
+async function initCarpeta(){if(!SOPORTA_CARPETA)return;try{H=await conTiempo(idbGet('kv','carpeta'),2500)}catch(e){H=null}if(H){try{HOK=(await H.queryPermission({mode:'readwrite'}))==='granted'}catch(e){HOK=false}}marcarEstado();if(HOK)programarCarpeta(800)}
 async function elegirCarpeta(){try{const h=await window.showDirectoryPicker({id:'mientreno',mode:'readwrite',startIn:'documents'});const raiz=h.name===CARP.raiz?h:await h.getDirectoryHandle(CARP.raiz,{create:true});H=raiz;HOK=true;META.carpetaPadre=h.name;saveMeta();await idbSet('kv','carpeta',raiz);await escribirCarpeta(true)}catch(e){if(e.name!=='AbortError')toast('No se pudo usar esa carpeta: '+e.message)}render()}
 async function reconectar(){if(!H)return elegirCarpeta();try{HOK=(await H.requestPermission({mode:'readwrite'}))==='granted'}catch(e){HOK=false}if(HOK)await escribirCarpeta(true);else toast('Sin permiso no puedo guardar en la carpeta');render()}
 function programarCarpeta(ms){if(!H||!HOK)return;PEND=true;clearTimeout(TCARP);TCARP=setTimeout(()=>escribirCarpeta(false),ms||1500)}
@@ -633,7 +634,8 @@ async function escribirCarpeta(avisar){if(!H||!HOK)return;if(ESCRIBIENDO){progra
  catch(e){META.carpetaErr=e.message;saveMeta();if(e.name==='NotAllowedError'||e.name==='SecurityError')HOK=false;if(avisar)toast('No se pudo guardar en la carpeta')}
  PEND=false;ESCRIBIENDO=false;marcarEstado();if(UI.tab==='resp'&&$('#shw').classList.contains('hidden'))render()}
 function marcarEstado(){const b=$('#hres');if(!b)return;let c='st-no',t='Respaldo';
- if(H&&HOK){c=PEND?'st-pend':'st-ok';t=PEND?'Guardando…':'Al día'}else if(H&&!HOK){c='st-warn';t='Reconectar'}else{const ult=META.zipTs||0;if(ult&&Date.now()-ult<7*864e5){c='st-ok';t='Respaldo'}}
+ if(driveOn()){c=DRV.estado==='error'?'st-warn':(META.drivePend||DRV.subiendo)?'st-pend':'st-ok';t=DRV.estado==='error'?'Drive sin conexión':DRV.subiendo?'Subiendo…':META.drivePend?'Drive…':'Drive al día'}
+ else if(H&&HOK){c=PEND?'st-pend':'st-ok';t=PEND?'Guardando…':'Al día'}else if(H&&!HOK){c='st-warn';t='Reconectar'}else{const ult=META.zipTs||0;if(ult&&Date.now()-ult<7*864e5){c='st-ok';t='Respaldo'}}
  b.className='hres '+c;b.querySelector('.t').textContent=t}
 function csv(rows){return '﻿'+rows.map(r=>r.map(c=>{if(c==null)return '';if(typeof c==='number')return String(c).replace('.',',');const s=String(c);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
 function arbol(){const j=o=>JSON.stringify(o,null,1);const L=[];
@@ -650,7 +652,7 @@ function arbol(){const j=o=>JSON.stringify(o,null,1);const L=[];
  L.push({r:[CARP.sup,'suplementos.json'],d:j({suplementos:D.suplementos,tomas:D.tomas,cambios:D.cambios})},{r:[CARP.sup,'suplementos.csv'],d:csv(sup)},{r:[CARP.sup,'tomas.csv'],d:csv(tom)});
  L.push({r:[CARP.resp,'respaldo_'+hoy()+'.json'],d:j(D)});return L}
 function nombreFoto(s){return slug(s.n+(s.marca?' '+s.marca:''))+'_'+s.foto+'.jpg'}
-async function fotosArbol(){const L=[];for(const s of D.suplementos)if(s.foto){const b=await idbGet('fotos',s.foto).catch(()=>null);if(b)L.push({r:[CARP.sup,CARP.fotos,nombreFoto(s)],d:b})}return L}
+async function fotosArbol(){const L=[];for(const s of D.suplementos)if(s.foto){const b=await idbGet('fotos',s.foto).catch(()=>null);if(b)L.push({r:[CARP.sup,CARP.fotos,nombreFoto(s)],d:b,foto:s.foto})}return L}
 function leeme(){return `MI ENTRENO — carpeta de respaldo
 Actualizado: ${new Date().toLocaleString('es-AR')}
 
@@ -701,27 +703,70 @@ async function archivoRestaurar(inp){const f=inp.files[0];inp.value='';if(!f)ret
 async function restaurarCarpeta(){if(!H||!HOK)return toast('Primero conectá la carpeta');try{const dir=await H.getDirectoryHandle(CARP.resp);const ns=[];for await(const [n] of dir.entries())if(/^respaldo_\d{4}-\d\d-\d\d\.json$/.test(n))ns.push(n);if(!ns.length)throw Error('No hay respaldos en la carpeta');ns.sort();const n=ns.pop();
  const j=JSON.parse(await (await (await dir.getFileHandle(n)).getFile()).text());const fotos={};try{const fd=await (await H.getDirectoryHandle(CARP.sup)).getDirectoryHandle(CARP.fotos);for await(const [fn,fh] of fd.entries()){const m=fn.match(/_([a-z0-9]+)\.jpg$/i);if(m)fotos[m[1]]=await fh.getFile()}}catch(e){}
  aplicarRespaldo(j,fotos,'el respaldo del '+fCorta(n.match(/(\d{4}-\d\d-\d\d)/)[1])+' de la carpeta')}catch(e){toast('⚠️ '+e.message)}}
-function vResp(){let h=`<h2 class="tit">💾 Respaldo</h2><p class="hint">Todo queda guardado en el celular apenas lo cargás. Además conviene tener una copia en una carpeta visible, ordenada por secciones.</p><div class="card"><div class="ch"><h3>📁 Carpeta en el celular</h3></div>`;
+/* ---------- GOOGLE DRIVE ---------- */
+const DRV={estado:'',timer:null,subiendo:false};
+function driveOn(){return !!(META.driveUrl&&META.driveKey)}
+function totalD(d){return (d.gym||[]).length+(d.actividades||[]).length+(d.mediciones||[]).length+(d.suplementos||[]).length}
+async function dFetch(url,opts,seg){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),(seg||45)*1000);try{const r=await fetch(url,Object.assign({redirect:'follow',signal:ctl.signal},opts));return await r.json()}finally{clearTimeout(tm)}}
+function dPost(b){return dFetch(META.driveUrl,{method:'POST',body:JSON.stringify(Object.assign({secreto:META.driveKey},b))},90)}
+function dGet(p){return dFetch(META.driveUrl+'?'+new URLSearchParams(Object.assign({secreto:META.driveKey},p)),{},60)}
+function errDrive(e){return e&&e.name==='AbortError'?'Drive tardó demasiado':e&&e.message==='clave'?'La clave no coincide con el script':(e&&e.message)||'Sin conexión'}
+function programarDrive(ms){if(!driveOn())return;if(!META.drivePend){META.drivePend=true;saveMeta()}clearTimeout(DRV.timer);DRV.timer=setTimeout(()=>subirDrive(false),ms||4000);marcarEstado()}
+function blobB64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(b)})}
+async function subirDrive(avisar){if(!driveOn())return;if(DRV.subiendo){programarDrive(3000);return}DRV.subiendo=true;clearTimeout(DRV.timer);marcarEstado();
+ try{const files=arbol().filter(a=>a.r[0]!==CARP.resp).map(a=>({r:a.r,d:a.d}));const r=await dPost({action:'save',data:D,files,hoy:hoy()});
+  if(!r.ok){if(r.error==='vacio'){DRV.subiendo=false;META.drivePend=false;saveMeta();DRV.estado='';marcarEstado();if(confirm('Tu Drive tiene '+r.total+' registros guardados y este celular está vacío.\n\n¿Traer los datos desde Drive?'))restaurarDrive();return}throw Error(r.error)}
+  const hechas=new Set(META.fotosDrive||[]);for(const f of await fotosArbol()){if(hechas.has(f.foto))continue;const x=await dPost({action:'foto',nombre:f.r[f.r.length-1],b64:await blobB64(f.d)});if(x.ok)hechas.add(f.foto)}
+  META.fotosDrive=[...hechas];META.driveTs=Date.now();META.drivePend=false;META.driveErr='';DRV.estado='ok';saveMeta();if(avisar)toast('✓ Guardado en tu Drive')}
+ catch(e){DRV.estado='error';META.driveErr=errDrive(e);saveMeta();if(avisar)toast('⚠️ No se pudo guardar en Drive: '+META.driveErr)}
+ DRV.subiendo=false;marcarEstado();if(UI.tab==='resp'&&$('#shw').classList.contains('hidden'))render()}
+async function traerFotosDrive(nombres){const fotos={};for(const n of nombres||[]){const m=n.match(/_([a-z0-9]+)\.jpg$/i);if(!m)continue;if(await idbGet('fotos',m[1]).catch(()=>null))continue;try{const x=await dGet({action:'foto',n});if(x.ok)fotos[m[1]]=new Blob([Uint8Array.from(atob(x.b64),c=>c.charCodeAt(0))],{type:'image/jpeg'})}catch(e){}}return fotos}
+async function restaurarDrive(nombre){if(!driveOn())return;toast('Buscando en tu Drive…','',null,20000);try{
+  const r=nombre?await dGet({action:'respaldo',n:nombre}):await dGet({action:'load'});if(!r.ok)throw Error(r.error);if(!r.data||!totalD(r.data))return toast('Tu Drive todavía no tiene datos guardados');
+  const l=nombre?null:r;const fotos=await traerFotosDrive(l?l.fotos:(await dGet({action:'load'})).fotos);
+  if(aplicarRespaldo(r.data,fotos,nombre?'el respaldo del '+fCorta(nombre.match(/(\d{4}-\d\d-\d\d)/)[1])+' de tu Drive':'tu Drive')){META.fotosDrive=D.suplementos.filter(s=>s.foto).map(s=>s.foto);saveMeta()}}catch(e){toast('⚠️ '+errDrive(e))}}
+async function conectarDrive(url,key,silencioso){url=String(url||'').trim();key=String(key||'').trim();if(!/^(https:\/\/script\.google(usercontent)?\.com\/|http:\/\/localhost:\d+\/)/.test(url)||!key)return toast('Falta el enlace del script o la clave');
+ const prev={u:META.driveUrl,k:META.driveKey};META.driveUrl=url;META.driveKey=key;
+ try{const p=await dGet({action:'ping'});if(!p.ok)throw Error(p.error);const l=await dGet({action:'load'});saveMeta();
+  if(l.data&&totalD(l.data)&&!totalD(D)){D=migrar(l.data);reindex();localStorage.setItem(LS,JSON.stringify(D));idbSet('kv','db',D).catch(()=>{});META.fotosDrive=D.suplementos.filter(s=>s.foto).map(s=>s.foto);META.driveTs=Date.now();saveMeta();render();toast('✓ Drive conectado: traje tus datos');
+   const fotos=await traerFotosDrive(l.fotos);for(const [id,b] of Object.entries(fotos))await idbSet('fotos',id,b).catch(()=>{});render()}
+  else{render();await subirDrive(false);toast('✓ Drive conectado. Todo se guarda solo en la carpeta «Mi Entreno»')}}
+ catch(e){META.driveUrl=prev.u;META.driveKey=prev.k;saveMeta();render();if(!silencioso)toast('⚠️ No pude conectar: '+errDrive(e))}}
+function desconectarDrive(){if(!confirm('¿Dejar de guardar en Drive desde este celular? Lo que ya está en Drive no se borra.'))return;delete META.driveUrl;delete META.driveKey;delete META.drivePend;saveMeta();render()}
+async function shVersiones(){abrirSheet(shHead('Copias anteriores en Drive')+'<p class="hint">Buscando…</p>');try{const r=await dGet({action:'lista'});if(!r.ok)throw Error(r.error);
+ setSheet(shHead('Copias anteriores en Drive')+`<p class="hint">Hay una copia completa por día. Tocá una para volver a ese día (lo de ahora queda guardado y se puede deshacer).</p>`+r.respaldos.map(n=>{const f=n.match(/(\d{4}-\d\d-\d\d)/)[1];return `<button class="erow" onclick="cerrarSheet().then(()=>restaurarDrive('${n}'))"><span style="font-size:24px">🗓</span><div class="tx"><b>${cap(fLarga(f))}</b><small>${hace(f)}</small></div><span class="go">›</span></button>`}).join(''))}catch(e){setSheet(shHead('Copias anteriores en Drive')+`<p class="err">${esc(errDrive(e))}</p>`)}}
+function leerEnlaceDrive(){const m=location.hash.match(/drive=([^&]+)&k=([^&]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);conectarDrive(decodeURIComponent(m[1]),decodeURIComponent(m[2]))}
+window.addEventListener('online',()=>{if(META.drivePend)programarDrive(1000)});
+function treeHTML(){return `<div class="tree">📁 <b>${CARP.raiz}</b><div>📁 ${CARP.gym} <span>— entrenamientos y series</span></div><div>📁 ${CARP.dep} <span>— fútbol, trotar, bici…</span></div><div>📁 ${CARP.peso} <span>— balanza</span></div><div>📁 ${CARP.sup} <span>— lista, tomas</span><div>📁 ${CARP.fotos}</div></div><div>📁 ${CARP.resp} <span>— uno por día, con todo</span></div><div>📄 datos.json · LEEME.txt</div></div>`}
+function vDrive(){let h=`<div class="card"><div class="ch"><h3>☁️ Google Drive</h3></div>`;
+ if(!driveOn())h+=`<p style="margin-top:0">Cada cosa que cargás se copia sola a la carpeta <b>Mi Entreno</b> de tu Drive, ordenada por secciones.</p><p class="hint">Para conectarlo tocá el enlace de conexión que te pasé (se hace una sola vez). O pegá acá los datos:</p><input id="durl" placeholder="Enlace del script (https://script.google.com/…)" style="margin-bottom:8px"><input id="dkey" placeholder="Clave"><button class="btn big gym" onclick="conectarDrive($('#durl').value,$('#dkey').value)">Conectar Drive</button>`;
+ else{h+=DRV.estado==='error'?`<p class="err">⚠️ ${esc(META.driveErr||'Sin conexión')}. Se reintenta solo cuando vuelva la señal.</p>`:`<p class="okline">✓ Conectado. Se guarda solo en la carpeta «Mi Entreno» de tu Drive.${META.driveTs?'<br><small style="color:var(--ink2);font-weight:400">Último guardado: '+horaRel(META.driveTs)+(META.drivePend?' · hay cambios por subir':'')+'</small>':''}</p>`;
+  h+=`<div class="row2"><button class="btn sec" onclick="subirDrive(true)">⬆️ Guardar ahora</button><button class="btn sec" onclick="restaurarDrive()">⬇️ Traer de Drive</button></div><button class="lnk" onclick="shVersiones()">🕘 Volver a una copia de otro día</button><button class="lnk danger" onclick="desconectarDrive()">Desconectar Drive de este celular</button>`}
+ return h+treeHTML()+`</div>`}
+function vResp(){let h=`<h2 class="tit">💾 Respaldo</h2><p class="hint">Todo queda guardado en el celular apenas lo cargás, y además se copia a tu Google Drive.</p>`+vDrive();
+ if(!SOPORTA_CARPETA&&!H){h+=vRespResto();return h}
+ h+=`<div class="card"><div class="ch"><h3>📁 Carpeta en el celular <small style="color:var(--ink2);font-weight:400">(opcional)</small></h3></div>`;
  if(!SOPORTA_CARPETA)h+=`<p class="hint">Este navegador no permite que la app escriba en una carpeta. Usá el respaldo .zip de abajo: trae las mismas carpetas adentro.</p>`;
  else if(!H)h+=`<p>Elegí dónde guardar (recomendado: <b>Documentos</b>). Adentro se crea la carpeta <b>Mi Entreno</b> y se mantiene al día sola.</p><button class="btn big gym" onclick="elegirCarpeta()">📁 Elegir carpeta</button>`;
  else if(!HOK)h+=`<p>📁 <b>${esc(META.carpetaPadre||'')}${META.carpetaPadre&&META.carpetaPadre!==H.name?' / ':''}${esc(H.name)}</b><br>El teléfono pide volver a dar permiso.</p><button class="btn big gym" onclick="reconectar()">Dar permiso</button>`;
  else h+=`<p class="okline">✓ Se guarda solo en 📁 ${esc(META.carpetaPadre&&META.carpetaPadre!==H.name?META.carpetaPadre+' / ':'')}${esc(H.name)}${META.carpetaTs?'<br><small style="color:var(--ink2);font-weight:400">Último guardado: '+horaRel(META.carpetaTs)+'</small>':''}</p><div class="row2"><button class="btn sec" onclick="escribirCarpeta(true)">Guardar ahora</button><button class="btn sec" onclick="elegirCarpeta()">Cambiar carpeta</button></div>`;
  if(META.carpetaErr)h+=`<p class="err">Último problema: ${esc(META.carpetaErr)}</p>`;
- h+=`<div class="tree">📁 <b>${CARP.raiz}</b><div>📁 ${CARP.gym} <span>— entrenamientos y series</span></div><div>📁 ${CARP.dep} <span>— fútbol, trotar, bici…</span></div><div>📁 ${CARP.peso} <span>— balanza</span></div><div>📁 ${CARP.sup} <span>— lista, tomas</span><div>📁 ${CARP.fotos}</div></div><div>📁 ${CARP.resp} <span>— uno por día, con todo</span></div><div>📄 LEEME.txt</div></div></div>`;
- h+=`<div class="card"><div class="ch"><h3>📦 Respaldo completo en un archivo</h3></div><p class="hint" style="margin-top:0">Un .zip con las mismas carpetas y las fotos.${META.zipTs?' Último: '+horaRel(META.zipTs)+'.':''} «Enviar» te deja mandarlo a Drive, WhatsApp o mail.</p><div class="row2"><button class="btn sec" onclick="descargarZip()">⬇️ Descargar</button><button class="btn sec" onclick="compartirZip()">📤 Enviar a Drive…</button></div></div>`;
- h+=`<div class="card"><div class="ch"><h3>♻️ Recuperar datos</h3></div><p class="hint" style="margin-top:0">Para un celular nuevo o si se borró algo. También sirve para traer los suplementos de «Mi Rutina» (archivo MiSalud_datos.json).</p>${H&&HOK?`<button class="btn sec" onclick="restaurarCarpeta()">📁 Desde la carpeta (el más reciente)</button>`:''}<button class="btn sec" onclick="$('#fileRest').click()">📄 Desde un archivo (.zip o .json)</button></div>`;
- h+=`<div class="card"><div class="ch"><h3>☁️ Google Drive</h3></div><p class="hint" style="margin-top:0">Próximo paso: copia automática en una carpeta «Mi Entreno» de tu Drive, con las mismas subcarpetas. Mientras tanto, «Enviar a Drive…» lo deja ahí en dos toques.</p></div>`;
+ h+=`</div>`;return h+vRespResto()}
+function vRespResto(){let h=`<div class="card"><div class="ch"><h3>📦 Respaldo en un archivo</h3></div><p class="hint" style="margin-top:0">Un .zip con las mismas carpetas y las fotos, para guardar donde quieras.${META.zipTs?' Último: '+horaRel(META.zipTs)+'.':''}</p><div class="row2"><button class="btn sec" onclick="descargarZip()">⬇️ Descargar</button><button class="btn sec" onclick="compartirZip()">📤 Enviar…</button></div></div>`;
+ h+=`<div class="card"><div class="ch"><h3>♻️ Recuperar de un archivo</h3></div><p class="hint" style="margin-top:0">Un .zip o .json de respaldo. También sirve para traer los suplementos de «Mi Rutina» (archivo MiSalud_datos.json, en la carpeta «Mi Salud» de tu Drive).</p>${H&&HOK?`<button class="btn sec" onclick="restaurarCarpeta()">📁 Desde la carpeta del celular</button>`:''}<button class="btn sec" onclick="$('#fileRest').click()">📄 Elegir archivo (.zip o .json)</button></div>`;
  const fotos=D.suplementos.filter(s=>s.foto).length;h+=`<div class="card"><div class="ch"><h3>🗂 Lo que hay guardado</h3></div><div class="stats3"><div><b>${D.gym.filter(s=>s.items.length).length}</b><small>entrenamientos</small></div><div><b>${D.actividades.length}</b><small>actividades</small></div><div><b>${D.mediciones.length}</b><small>mediciones</small></div><div><b>${D.suplementos.length}</b><small>suplementos</small></div><div><b>${Object.keys(D.tomas).length}</b><small>días con tomas</small></div><div><b>${fotos}</b><small>fotos</small></div></div><p class="hint" id="persist"></p></div>`;
  POST.push(async()=>{if(navigator.storage&&navigator.storage.persisted){const p=await navigator.storage.persisted();const el=$('#persist');if(el)el.textContent=p?'🔒 El teléfono no va a borrar estos datos para liberar espacio.':'Instalá la app en la pantalla de inicio para que el teléfono no borre estos datos.'}});
  return h}
 
 /* ---------- INICIO ---------- */
+function conTiempo(p,ms){return Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Error('tiempo')),ms))])}
 async function init(){render();
- if(NUEVA){try{const x=await idbGet('kv','db');if(x&&x.v){D=migrar(x);reindex();localStorage.setItem(LS,JSON.stringify(D));render()}else guardar()}catch(e){guardar()}}
+ if(NUEVA){try{const x=await conTiempo(idbGet('kv','db'),2500);if(x&&x.v){D=migrar(x);reindex();localStorage.setItem(LS,JSON.stringify(D));render()}else guardar()}catch(e){guardar()}}
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
- await initCarpeta();render()}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PEND)escribirCarpeta(false);if(document.visibilityState==='visible'&&$('#shw').classList.contains('hidden'))render()});
+ await initCarpeta();render();leerEnlaceDrive();if(driveOn()&&META.drivePend)programarDrive(1500)}
+function beaconDrive(){if(!driveOn()||!META.drivePend||DRV.subiendo)return;try{const b=JSON.stringify({secreto:META.driveKey,action:'save',data:D,hoy:hoy()});if(b.length<60000&&navigator.sendBeacon(META.driveUrl,b)){clearTimeout(DRV.timer);DRV.timer=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){beaconDrive()}if(document.visibilityState==='visible'&&driveOn()&&META.drivePend)programarDrive(1500);if(document.visibilityState==='hidden'&&PEND)escribirCarpeta(false);if(document.visibilityState==='visible'&&$('#shw').classList.contains('hidden'))render()});
 init();
 </script>
 </body>

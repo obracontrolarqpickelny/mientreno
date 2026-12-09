@@ -7,15 +7,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Mi Entreno</title>
+<title>Mi Salud</title>
 <style>
 :root{--bg:#f2f3f6;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--axis:#c2c2c2;--body:#d6dae1;--sh:0 1px 3px rgba(0,0,0,.08);
+--msil:#ece7e2;--msils:#b3aaa2;--mz:#dcd2c9;--mzs:#a89b8f;--mup:#dc2f35;--mups:#8f1a1e;--mus:#f3a39d;--muss:#c86a63;
 --gym:#2370cd;--gymL:#e4eefb;--dep:#d9581a;--depL:#fdece2;--pes:#00876c;--pesL:#ddf4ee;--sup:#6a4ce2;--supL:#ece8fc;
 --okT:#006c10;--okB:#e3f6e6;--bad:#c8302f;--r:18px;--acc:var(--gym);--accL:var(--gymL);
---fig:#97a2b2;--figf:#c6cdd7;--eq:#334155;--pad:#64748b;--plate:#1e293b;--fl:#eef1f5}
+--fig:#97a2b2;--figf:#c6cdd7;--figo:#56606e;--eq:#334155;--pad:#64748b;--plate:#1e293b;--fl:#eef1f5}
 @media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--axis:#474747;--body:#3a3e46;--sh:none;
+--msil:#2a2623;--msils:#5b534c;--mz:#3b3430;--mzs:#71665c;--mup:#f0484d;--mups:#ff9a9d;--mus:#8c4440;--muss:#c0716b;
 --gym:#338ced;--gymL:#132a48;--dep:#e76624;--depL:#3b1e0f;--pes:#00a888;--pesL:#0c2e27;--sup:#9887ef;--supL:#241c48;--okT:#53c556;--okB:#12301a;--bad:#eb6263;
---fig:#8b95a4;--figf:#4a515d;--eq:#c3ccd8;--pad:#7f8ea3;--plate:#dfe6ee;--fl:#1f2227}}
+--fig:#8b95a4;--figf:#4a515d;--figo:#15181c;--eq:#c3ccd8;--pad:#7f8ea3;--plate:#dfe6ee;--fl:#1f2227}}
 body[data-tab=gym]{--acc:var(--gym);--accL:var(--gymL)}
 body[data-tab=dep]{--acc:var(--dep);--accL:var(--depL)}
 body[data-tab=peso]{--acc:var(--pes);--accL:var(--pesL)}
@@ -60,6 +62,28 @@ main{max-width:640px;margin:0 auto;padding:4px 14px 24px}
 .btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .btn:disabled{opacity:.45}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .btn{margin:6px 0}
+.pasos p{margin:6px 0 0;font-size:15px;line-height:1.45}.pasos b{font-size:16px}
+.impres{margin:8px 0 0;padding-left:4px;list-style:none}.impres li{margin:4px 0}
+.impf{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.impf:last-child{border:0}
+.lkbox{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;word-break:break-all;margin:0 0 10px;user-select:all}
+.dotrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.dotrow>div{flex:1;min-width:0}.dotrow small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}.dotrow .btn{width:auto;min-height:38px;margin:0;font-size:14px;padding:6px 12px}.dotrow.des{opacity:.55}
+.musmap{background:var(--card);border-radius:14px;padding:10px 10px 8px;margin:4px 0 12px;box-shadow:var(--sh)}
+.musvg{width:100%;max-height:260px;display:block;margin:0 auto}
+.musvg .silb{fill:var(--msil);stroke:var(--msils);stroke-width:1.5;stroke-linejoin:round}.musvg .sil{fill:var(--msil)}
+.musvg .mz{fill:var(--mz);stroke:var(--mzs);stroke-width:.35;stroke-linejoin:round}
+.musvg .mz.prof{fill:none;stroke-dasharray:1.2 1}
+.musvg .mp{fill:var(--mup);stroke:var(--mups);stroke-width:.45;stroke-linejoin:round}
+.musvg .ms{fill:var(--mus);stroke:var(--muss);stroke-width:.4;stroke-linejoin:round}
+.musvg .sel{stroke:var(--ink);stroke-width:1.1}
+.musvg .mlin{stroke:var(--mzs);stroke-width:.35}.musvg .mdet{fill:var(--mz);stroke:var(--mzs);stroke-width:.4}
+.musvg .mvt{font-size:7.5px;text-anchor:middle;fill:var(--ink2);font-weight:700;letter-spacing:.1em}
+.muslis{font-size:14.5px;line-height:1.4;padding:0 2px}.muslis>div{display:flex;gap:8px;margin:7px 0}.muslis i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:3px}.muslis i.mp{background:var(--mup)}.muslis i.ms{background:var(--mus)}
+.mustoc{color:var(--ink2);display:block;margin-top:2px}
+.edcard b{display:block;margin-bottom:8px}.edcard .btn{margin:0}.edcard input[type=date]{width:100%}
+.tocable{cursor:pointer}.vermas{text-align:right;font-weight:700;color:var(--acc);font-size:15px;margin-top:6px}
+.volver{border:0;background:none;color:var(--acc);font-weight:700;font-size:16px;padding:8px 2px}
+.chips.fil{margin:4px 0 10px}.chips.fil .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:7px 12px}.chips.fil .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mest{float:right;text-transform:none;letter-spacing:0;font-weight:500}
 .lnk{display:block;width:100%;border:0;background:none;color:var(--ink2);font-size:14.5px;padding:14px 6px;text-decoration:underline;text-underline-offset:3px}
 .lnk.danger{color:var(--bad)}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;box-shadow:var(--sh);margin:6px 0 12px}
@@ -232,7 +256,7 @@ main>.toma{background:var(--card);box-shadow:var(--sh)}
 </head>
 <body data-tab="hoy">
 <header class="hd">
-  <div class="hl" onclick="ir('hoy')"><span class="lg">💪</span><div><b>Mi Entreno</b><small id="hfecha"></small></div></div>
+  <div class="hl" onclick="ir('hoy')"><span class="lg">💪</span><div><b>Mi Salud</b><small id="hfecha"></small></div></div>
   <button id="hres" class="hres" onclick="ir('resp')"><span class="dot"></span><span class="t">Respaldo</span></button>
 </header>
 <main id="main"></main>
@@ -240,6 +264,7 @@ main>.toma{background:var(--card);box-shadow:var(--sh)}
 <div id="shw" class="shw hidden" onclick="if(event.target===this)cerrarSheet()"><div class="sh" id="sheet"></div></div>
 <div id="toast" class="toast"><span></span><button class="hidden"></button></div>
 <input type="file" id="fileRest" accept=".zip,.json,application/zip,application/json" class="hidden" onchange="archivoRestaurar(this)">
+<script src="musculos.js"></script>
 <script src="anim.js"></script>
 <script>
 'use strict';
@@ -282,7 +307,7 @@ const METK=Object.fromEntries(MET.map(m=>[m.k,m]));
 const UNIDADES=['g','mg','cápsulas','comprimidos','gotas','medidas','ml','unidades'];
 const MOM=['En ayunas','Desayuno','Media mañana','Almuerzo','Merienda','Antes de entrenar','Después de entrenar','Cena','Antes de dormir','Cualquier momento'];
 const SUG=['Creatina','Proteína whey','Omega 3','Magnesio','Bisglicinato de magnesio','Vitamina D','Vitamina C','Vitamina B12','Colágeno','Multivitamínico','Zinc','Cafeína','Melena de león','Ashwagandha','BCAA','Glutamina','Pre entreno','Hierro','Probióticos'];
-const CARP={raiz:'Mi Entreno',gym:'01 Gimnasio',dep:'02 Otras actividades',peso:'03 Peso y cuerpo',sup:'04 Suplementos',fotos:'fotos',resp:'05 Respaldos completos'};
+const CARP={docs:'06 Documentos',raiz:'Mi Salud',gym:'01 Gimnasio',dep:'02 Otras actividades',peso:'03 Peso y cuerpo',sup:'04 Suplementos',fotos:'fotos',resp:'05 Respaldos completos'};
 
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -306,8 +331,8 @@ function slug(s){return norm(s).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
 
 function ejerciciosBase(){const L=[];for(const [g] of GRUPOS)for(const n of CAT[g])L.push({id:'e_'+slug(n),n,g,t:g==='cardio'?'cardio':POR_TIEMPO.includes(n)?'tiempo':'peso'});return L}
-function dbNueva(){return {v:1,app:'Mi Entreno',creado:new Date().toISOString(),ejercicios:ejerciciosBase(),gym:[],deportes:DEP0.map(([id,n,e,km])=>({id,n,e,km:!!km})),actividades:[],mediciones:[],suplementos:[],tomas:{},cambios:[],_ts:Date.now()}}
-function migrar(j){const b=dbNueva();for(const k of ['ejercicios','gym','deportes','actividades','mediciones','suplementos','cambios'])if(!Array.isArray(j[k]))j[k]=b[k];if(!j.tomas||typeof j.tomas!=='object')j.tomas={};j.v=1;j.suplementos.forEach(s=>{if(!Array.isArray(s.per))s.per=[{d:s.desde||hoy(),h:null}];if(!Array.isArray(s.dias))s.dias=[]});return j}
+function dbNueva(){return {v:1,app:'Mi Salud',creado:new Date().toISOString(),ejercicios:ejerciciosBase(),gym:[],deportes:DEP0.map(([id,n,e,km])=>({id,n,e,km:!!km})),actividades:[],mediciones:[],suplementos:[],tomas:{},cambios:[],documentos:[],dotLog:[],_ts:Date.now()}}
+function migrar(j){const b=dbNueva();for(const k of ['ejercicios','gym','deportes','actividades','mediciones','suplementos','cambios','documentos','dotLog'])if(!Array.isArray(j[k]))j[k]=b[k]||[];if(!j.tomas||typeof j.tomas!=='object')j.tomas={};j.v=1;j.suplementos.forEach(s=>{if(!Array.isArray(s.per))s.per=[{d:s.desde||hoy(),h:null}];if(!Array.isArray(s.dias))s.dias=[]});return j}
 let D=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.v)return migrar(j)}catch(e){}return null})();
 let NUEVA=!D;if(!D)D=dbNueva();
 let UI=(()=>{try{return JSON.parse(localStorage.getItem(LSUI))||{}}catch(e){return {}}})();
@@ -342,7 +367,7 @@ function render(){if(!UI.tab)UI.tab='hoy';document.body.dataset.tab=UI.tab;$('#h
  switch(UI.tab){case 'gym':h=vGym();break;case 'dep':h=vDep();break;case 'peso':h=vPeso();break;case 'sup':h=vSup();break;case 'resp':h=vResp();break;default:h=vHoy()}
  $('#main').innerHTML=h;$('#nav').innerHTML=NAV.map(([k,e,l])=>`<button class="${UI.tab===k?'on':''}" onclick="ir('${k}')"><span class="e">${e}</span>${l}</button>`).join('');
  POST.forEach(f=>f());pintarFotos();marcarEstado();window.AN&&AN.arrancar()}
-function ir(t){UI.tab=t;saveUI();render();window.scrollTo(0,0)}
+function ir(t){if(t==='dep'&&UI.tab==='dep')UI.depHist=0;UI.tab=t;saveUI();render();window.scrollTo(0,0)}
 function seg(ops,v,fn){return `<div class="seg">${ops.map(([k,l])=>`<button class="${k===v?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`}
 function vacio(e,t,s){return `<div class="vacio"><div class="vg">${e}</div><b>${t}</b><span>${s}</span></div>`}
 function fechaBar(k,fn){const t=hoy();const lbl=k===t?'Hoy':k===addD(t,-1)?'Ayer':cap(DIASL[pf(k).getDay()]);const d=pf(k);
@@ -372,7 +397,7 @@ function vHoy(){const t=hoy();const s=sesionDe(t);const nEj=s?s.items.length:0;c
  if(sups.length)h+=`<div class="card"><div class="ch"><h3>💊 Suplementos de hoy</h3><span class="cnt">${tom}/${sups.length}</span></div>${ordenMom(sups).map(x=>cardToma(x,t)).join('')}</div>`;
  const dow=(pf(t).getDay()+6)%7,lun=addD(t,-dow);const gs=D.gym.filter(x=>x.f>=lun&&x.f<=t&&x.items.length).length;const as=D.actividades.filter(a=>a.f>=lun&&a.f<=t);const mins=as.reduce((a,x)=>a+(x.min||0),0);
  h+=`<div class="card"><div class="ch"><h3>📊 Esta semana</h3></div><div class="stats3"><div><b>${gs}</b><small>días de gimnasio</small></div><div><b>${as.length}</b><small>otras actividades</small></div><div><b>${mins||'–'}</b><small>minutos de deporte</small></div></div></div>`;
- h+=`<div class="card"><div class="ch"><h3>📅 Últimas 12 semanas</h3></div>${calActividad(12)}</div>`;
+ h+=`<div class="card"><div class="ch"><h3>📅 Últimas 12 semanas</h3></div>${calActividad(12)}</div>`;h+=cardDocs();
  return h}
 function irGym(){UI.tab='gym';UI.gymV='entrenar';UI.gymFecha=hoy();UI.gymFechaDia=hoy();saveUI();render();window.scrollTo(0,0);if(!sesionDe(hoy()))abrirGrupos(hoy())}
 function irPeso(){ir('peso');abrirMed(null)}
@@ -403,7 +428,7 @@ function vGym(){const v=UI.gymV||'entrenar';let h=seg([['entrenar','🏋️ Entr
 function vGymSesion(){const f=gymFecha();const s=sesionDe(f);const items=s?s.items:[];let h=fechaBar(f,'setGymFecha');
  if(items.length){const ser=items.reduce((a,i)=>a+i.s.length,0);const vol=items.reduce((a,i)=>a+i.s.reduce((b,x)=>b+(x.r||0)*(x.kg||0),0),0);
   h+=`<div class="stats3"><div><b>${items.length}</b><small>ejercicios</small></div><div><b>${ser}</b><small>series</small></div><div><b>${vol?fmt(vol,0):'–'}</b><small>kg movidos</small></div></div>`;
-  h+=items.map(it=>{const e=ej(it.ej);return `<div class="item" onclick="abrirSeries('${f}','${it.id}')"><div class="ico${tieneAnim(e)?' anim':''}">${icoEj(e,46)}</div><div class="tx"><b>${esc(e.n)}</b><small>${esc(nomGrupo(e.g))}</small><span class="det">${esc(resumenSeries(it))}</span>${it.nota?`<small>📝 ${esc(it.nota)}</small>`:''}</div><button class="del" onclick="event.stopPropagation();borrarItem('${f}','${it.id}')" aria-label="Eliminar">🗑</button></div>`}).join('')}
+  h+=`<p class="hint" style="margin:2px 4px 0">Tocá un ejercicio para cambiar las series, el ejercicio o el día.</p>`;h+=items.map(it=>{const e=ej(it.ej);return `<div class="item" onclick="abrirSeries('${f}','${it.id}')"><div class="ico${tieneAnim(e)?' anim':''}">${icoEj(e,46)}</div><div class="tx"><b>${esc(e.n)}</b><small>${esc(nomGrupo(e.g))}</small><span class="det">${esc(resumenSeries(it))}</span>${it.nota?`<small>📝 ${esc(it.nota)}</small>`:''}</div><button class="del" onclick="event.stopPropagation();borrarItem('${f}','${it.id}')" aria-label="Eliminar">🗑</button></div>`}).join('')}
  else h+=vacio('🏋️',f===hoy()?'Todavía no cargaste nada hoy':'No hay ejercicios cargados ese día','Tocá el botón azul, elegí el músculo y después el ejercicio.');
  h+=`<button class="btn big gym" onclick="abrirGrupos('${f}')">＋ Agregar ejercicio</button>`;
  if(s){h+=`<div class="card"><label class="lbl" style="margin-top:0">📝 Nota del día</label><textarea rows="2" placeholder="Cómo me sentí, molestias, etc." onblur="notaSesion('${f}',this.value)">${esc(s.nota||'')}</textarea></div><button class="lnk danger" onclick="borrarSesion('${f}')">Eliminar todo el entrenamiento de este día</button>`}
@@ -444,14 +469,15 @@ function cerrarSheet(desdePop){const w=$('#shw');if(w.classList.contains('hidden
 window.addEventListener('popstate',()=>{if(_popRes){const r=_popRes;_popRes=null;r();return}cerrarSheet(true)});
 function shHead(t,back){return `<div class="shh">${back?`<button onclick="${back}" aria-label="Volver">‹</button>`:'<span></span>'}<h2>${t}</h2><button onclick="cerrarSheet()" aria-label="Cerrar">✕</button></div>`}
 function abrirGrupos(f){SH={tipo:'gym',f};abrirSheet(shGrupos())}
-function shGrupos(){const u=ultimoPorGrupo();return shHead('¿Qué músculo trabajaste?')+`<div class="ggrid">${GRUPOS.map(([g,n])=>`<button class="gtile" onclick="shEjercicios('${g}')">${icoGrupo(g,70)}<b>${n}</b><small>${u[g]?hace(u[g]):'&nbsp;'}</small></button>`).join('')}</div>`}
+function shGrupos(){const u=ultimoPorGrupo();return shHead(SH&&SH.cambiar?'¿De qué músculo era?':'¿Qué músculo trabajaste?',SH&&SH.cambiar?'SH.cambiar=null;setSheet(htmlSeries())':null)+`<div class="ggrid">${GRUPOS.map(([g,n])=>`<button class="gtile" onclick="shEjercicios('${g}')">${icoGrupo(g,70)}<b>${n}</b><small>${u[g]?hace(u[g]):'&nbsp;'}</small></button>`).join('')}</div>`}
 function shEjercicios(g){SH.g=g;SH.edit=false;setSheet(htmlEjercicios())}
+function volverSeries(){SH.cambiar=null;setSheet(htmlSeries())}
 function htmlEjercicios(){const g=SH.g,f=SH.f;const s=sesionDe(f);const hechos={};if(s)s.items.forEach(i=>hechos[i.ej]=i.id);
  const lst=D.ejercicios.filter(e=>e.g===g&&!e.oculto).map((e,i)=>({e,i,u:ultimaVez(e.id,f)})).sort((a,b)=>((b.u?b.u.f:'').localeCompare(a.u?a.u.f:''))||a.i-b.i);
- let h=shHead(esc(nomGrupo(g)),'setSheet(shGrupos())')+`<div class="gsel">${icoGrupo(g,64)}</div>`;
+ let h=shHead(SH.cambiar?'¿Cuál era el ejercicio?':esc(nomGrupo(g)),'setSheet(shGrupos())')+`<div class="gsel">${icoGrupo(g,64)}</div>`;if(SH.cambiar)h+=`<p class="hint">Elegí el ejercicio correcto: las series quedan como estaban. Si es de otro músculo, tocá ‹ arriba a la izquierda.</p>`;
  if(SH.edit){h+=`<p class="hint">Renombrá o sacá de la lista los que no usás. Lo que ya cargaste en el historial no se pierde.</p>`+D.ejercicios.filter(e=>e.g===g).map(e=>`<div class="erow"><div class="tx"><b style="${e.oculto?'opacity:.5;text-decoration:line-through':''}">${esc(e.n)}</b></div><button class="del" onclick="renombrarEj('${e.id}')" aria-label="Renombrar">✎</button><button class="del" onclick="ocultarEj('${e.id}')" aria-label="${e.oculto?'Mostrar':'Ocultar'}">${e.oculto?'👁':'🚫'}</button></div>`).join('')+`<button class="btn sec" onclick="SH.edit=false;setSheet(htmlEjercicios())">Listo</button>`;return h}
- h+=`<input class="buscar" placeholder="🔍 Buscar ejercicio" oninput="filtrarEj(this.value)"><div id="ejlist">${lst.map(({e,u})=>`<button class="erow${hechos[e.id]?' hecho':''}" data-n="${esc(norm(e.n))}" onclick="${hechos[e.id]?`abrirSeries('${f}','${hechos[e.id]}')`:`nuevoItem('${e.id}')`}">${tieneAnim(e)?`<span class="eth">${AN.mini(e.id,e.g,66)}</span>`:''}<div class="tx"><b>${esc(e.n)}</b><small>${hechos[e.id]?'✓ Ya cargado este día · tocá para cambiarlo':u?'Última vez: '+esc(resumenSeries(u.it))+' · '+hace(u.f):'Todavía no lo hiciste'}</small></div><span class="go">›</span></button>`).join('')}</div>`;
- h+=`<button class="btn sec" onclick="shNuevoEj()">＋ Crear un ejercicio nuevo</button><button class="lnk" onclick="SH.edit=true;setSheet(htmlEjercicios())">✎ Renombrar u ocultar ejercicios de esta lista</button>`;return h}
+ h+=`<input class="buscar" placeholder="🔍 Buscar ejercicio" oninput="filtrarEj(this.value)"><div id="ejlist">${lst.map(({e,u})=>`<button class="erow${hechos[e.id]?' hecho':''}" data-n="${esc(norm(e.n))}" onclick="${hechos[e.id]&&!SH.cambiar?`abrirSeries('${f}','${hechos[e.id]}')`:`nuevoItem('${e.id}')`}">${tieneAnim(e)?`<span class="eth">${AN.mini(e.id,e.g,66)}</span>`:''}<div class="tx"><b>${esc(e.n)}</b><small>${hechos[e.id]?'✓ Ya cargado este día · tocá para cambiarlo':u?'Última vez: '+esc(resumenSeries(u.it))+' · '+hace(u.f):'Todavía no lo hiciste'}</small></div><span class="go">›</span></button>`).join('')}</div>`;
+ if(SH.cambiar)h+=`<button class="lnk" onclick="volverSeries()">Cancelar: dejarlo como estaba</button>`;else h+=`<button class="btn sec" onclick="shNuevoEj()">＋ Crear un ejercicio nuevo</button><button class="lnk" onclick="SH.edit=true;setSheet(htmlEjercicios())">✎ Renombrar u ocultar ejercicios de esta lista</button>`;return h}
 function filtrarEj(q){q=norm(q.trim());$$('#ejlist .erow').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none')}
 function renombrarEj(id){const e=EJ[id];const n=prompt('Nuevo nombre',e.n);if(!n||!n.trim())return;e.n=n.trim();guardar();setSheet(htmlEjercicios())}
 function ocultarEj(id){const e=EJ[id];e.oculto=!e.oculto;guardar();setSheet(htmlEjercicios())}
@@ -460,20 +486,29 @@ function elegir(b){b.parentNode.querySelectorAll('button').forEach(x=>x.classLis
 function crearEj(){const n=$('#nen').value.trim();if(!n)return toast('Escribí el nombre');const g=$('#neg').value;const t=($('#net .on')||{}).dataset?.v||'peso';
  const ex=D.ejercicios.find(e=>norm(e.n)===norm(n)&&e.g===g);if(ex){ex.oculto=false;guardar();SH.g=g;return nuevoItem(ex.id)}
  const e={id:'e_'+slug(n)+'_'+uid().slice(-4),n,g,t,propio:true};D.ejercicios.push(e);reindex();guardar();SH.g=g;nuevoItem(e.id)}
-function anBox(e){return `<div id="anbox">`+(UI.anOcul?`<button class="anver" onclick="verAnim(1)">▶ Ver cómo se hace</button>`:AN.video(e.id,e.g)+`<button class="lnk anocu" onclick="verAnim(0)">Ocultar cómo se hace</button>`)+`</div>`}
+function musBox(e){return window.MU?`<label class="lbl">💪 Qué músculos trabaja</label>`+MU.mapa(e.id,e.g):''}
+function anBox(e){return `<div id="anbox">`+(UI.anOcul?`<button class="anver" onclick="verAnim(1)">▶ Ver cómo se hace y qué músculos trabaja</button>`:AN.video(e.id,e.g)+musBox(e)+`<button class="lnk anocu" onclick="verAnim(0)">Ocultar cómo se hace y los músculos</button>`)+`</div>`}
 function verAnim(v){UI.anOcul=!v;saveUI();const b=$('#anbox');if(b&&SH&&SH.ej){b.outerHTML=anBox(ej(SH.ej));AN.arrancar()}}
-function nuevoItem(ejId){SH.ej=ejId;SH.item=null;setSheet(htmlSeries())}
+function nuevoItem(ejId){if(SH.cambiar){const s=sesionDe(SH.f);const it=s&&s.items.find(i=>i.id===SH.cambiar);SH.cambiar=null;if(!it)return;
+  if(it.ej!==ejId&&s.items.some(i=>i.ej===ejId&&i.id!==it.id))return toast('Ese día ya tiene '+ej(ejId).n+'. Elegí otro o borrá este.');
+  const antes=ej(it.ej),nuevo=ej(ejId);if(antes.t!==nuevo.t)it.s=defSeries(nuevo.t);it.ej=ejId;guardar();render();SH.ej=ejId;SH.item=it.id;setSheet(htmlSeries());return toast('✓ Cambiado a '+nuevo.n+(antes.t!==nuevo.t?' (se mide distinto: revisá las series)':''))}
+ SH.ej=ejId;SH.item=null;setSheet(htmlSeries())}
 function abrirSeries(f,itemId){const s=sesionDe(f);const it=s&&s.items.find(i=>i.id===itemId);if(!it)return;const abierto=!$('#shw').classList.contains('hidden');
  if(!abierto)SH={tipo:'gym',f};SH.ej=it.ej;SH.item=itemId;if(abierto)setSheet(htmlSeries());else abrirSheet(htmlSeries())}
 function defSeries(t){return t==='cardio'?[{min:30,km:null}]:t==='tiempo'?[{seg:30},{seg:30},{seg:30}]:[{r:10,kg:null},{r:10,kg:null},{r:10,kg:null}]}
 function htmlSeries(){const e=ej(SH.ej);const s=sesionDe(SH.f);const it=SH.item&&s?s.items.find(i=>i.id===SH.item):null;const u=ultimaVez(e.id,SH.f);
  const series=it?it.s:u?u.it.s.map(x=>({...x})):defSeries(e.t);
  let h=shHead(esc(e.n),SH.g?'setSheet(htmlEjercicios())':null)+`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">${icoGrupo(e.g,50)}<div><b>${esc(nomGrupo(e.g))}</b><br><small style="color:var(--ink2)">${SH.f===hoy()?'Hoy':cap(fLarga(SH.f))}</small></div></div>`;
- if(tieneAnim(e))h+=anBox(e);
+ h+=tieneAnim(e)?anBox(e):musBox(e);
  if(u)h+=`<div class="ultima">🕘 <b>La última vez</b> (${fCorta(u.f)}, ${hace(u.f)}):<br>${esc(resumenSeries(u.it))}${!it?'<br><small style="color:var(--ink2)">Ya te lo dejé cargado igual: cambiá solo lo que sea distinto.</small>':''}</div>`;
  h+=`<div id="series">${series.map((x,i)=>filaSerie(e.t,x,i)).join('')}</div><button class="btn sec" onclick="agregarSerie()">＋ Agregar serie</button>`;
  h+=`<label class="lbl">📝 Nota (opcional)</label><textarea id="exnota" rows="2" placeholder="Ej.: con agarre cerrado, me costó la última">${esc(it?it.nota||'':'')}</textarea>`;
- h+=`<button class="btn big gym" onclick="guardarSeries()">✓ Guardar</button>`;if(it)h+=`<button class="lnk danger" onclick="const f=SH.f,i=SH.item;cerrarSheet();borrarItem(f,i)">Eliminar este ejercicio del día</button>`;return h}
+ h+=`<button class="btn big gym" onclick="guardarSeries()">✓ Guardar</button>`;
+ if(it)h+=`<div class="card edcard"><b>✎ Corregir lo cargado</b><button class="btn sec" onclick="cambiarEj()">🔁 Cambiar por otro ejercicio</button><label class="lbl">📅 Pasar a otro día</label><input type="date" value="${SH.f}" max="${hoy()}" onchange="moverItem(this.value)"><button class="lnk danger" onclick="const f=SH.f,i=SH.item;cerrarSheet();borrarItem(f,i)">🗑 Eliminar este ejercicio del día</button></div>`;return h}
+function cambiarEj(){SH.cambiar=SH.item;SH.g=ej(SH.ej).g;SH.edit=false;setSheet(htmlEjercicios())}
+function moverItem(f){if(!f||f===SH.f)return;if(f>hoy())return toast('No se puede pasar a un día que todavía no llegó');const s=sesionDe(SH.f);const it=s&&s.items.find(i=>i.id===SH.item);if(!it)return;
+ const d=sesionDe(f);if(d&&d.items.some(i=>i.ej===it.ej))return toast('Ese día ya tiene '+ej(it.ej).n+'. Abrilo y cambialo ahí.');
+ const de=SH.f;cerrarSheet();conDeshacer('Pasado al '+fLarga(f),()=>{const o=sesionDe(de);o.items=o.items.filter(i=>i.id!==it.id);if(!o.items.length&&!o.nota)D.gym=D.gym.filter(x=>x!==o);let n=sesionDe(f);if(!n){n={id:uid(),f,items:[],nota:''};D.gym.push(n)}n.items.push(it)});UI.gymFecha=f;UI.gymFechaDia=hoy();saveUI();render()}
 function filaSerie(t,x,i){const a=t==='cardio'?stp('min',x.min,1,'minutos','numeric')+stp('km',x.km,0.5,'km','decimal'):t==='tiempo'?stp('seg',x.seg,5,'segundos','numeric'):stp('r',x.r,1,'reps','numeric')+stp('kg',x.kg,2.5,'kg','decimal');
  return `<div class="serie"><span class="sn">${i+1}</span>${a}<button class="x" onclick="quitarSerie(this)" aria-label="Quitar serie">✕</button></div>`}
 function stp(k,v,st,lbl,im){return `<div class="stp"><button type="button" onclick="paso(this,-${st})">−</button><div class="sv"><input data-k="${k}" inputmode="${im}" value="${vIn(v)}" placeholder="–" onfocus="this.select()" onchange="propagar(this)"><small>${lbl}</small></div><button type="button" onclick="paso(this,${st})">+</button></div>`}
@@ -490,24 +525,46 @@ function guardarSeries(){const rows=$$('#series .serie').map(r=>{const o={};r.qu
 /* ---------- DEPORTES ---------- */
 function usoDep(){const c={};D.actividades.forEach(a=>c[a.dep]=(c[a.dep]||0)+1);return c}
 function depsOrden(){const c=usoDep();return D.deportes.filter(d=>!d.oculto).map((d,i)=>({d,c:c[d.id]||0,i})).sort((a,b)=>b.c-a.c||a.i-b.i)}
-function vDep(){let h=`<h2 class="tit">¿Qué hiciste?</h2><div class="dgrid">${depsOrden().map(({d,c})=>`<button class="dtile" onclick="abrirAct(null,'${d.id}')"><span class="em">${d.e}</span><b>${esc(d.n)}</b><small>${c?plural(c,'vez','veces'):'&nbsp;'}</small></button>`).join('')}<button class="dtile otro" onclick="shDeporte(null)"><span class="em">＋</span><b>Otro deporte</b><small>agregar</small></button></div>`;
+function vDep(){if(UI.depHist)return vDepHist();let h=`<h2 class="tit">¿Qué hiciste?</h2><div class="dgrid">${depsOrden().map(({d,c})=>`<button class="dtile" onclick="abrirAct(null,'${d.id}')"><span class="em">${d.e}</span><b>${esc(d.n)}</b><small>${c?plural(c,'vez','veces'):'&nbsp;'}</small></button>`).join('')}<button class="dtile otro" onclick="shDeporte(null)"><span class="em">＋</span><b>Otro deporte</b><small>agregar</small></button></div>`;
  const t=hoy(),desde=addD(t,-29);const ult=D.actividades.filter(a=>a.f>=desde&&a.f<=t);
  if(ult.length){const r={};ult.forEach(a=>{const x=r[a.dep]=r[a.dep]||{n:0,min:0,km:0};x.n++;x.min+=a.min||0;x.km+=a.km||0});const L=Object.entries(r).sort((a,b)=>b[1].min-a[1].min||b[1].n-a[1].n);const mx=Math.max(...L.map(([,x])=>x.min||x.n));const tot=ult.reduce((a,x)=>a+(x.min||0),0);
-  h+=`<div class="card"><div class="ch"><h3>🗓 Últimos 30 días</h3><span class="cnt">${plural(ult.length,'actividad','actividades')}${tot?' · '+fmt(tot/60,1)+' h':''}</span></div><div class="bars">${L.map(([id,x])=>`<div class="br"><span class="be">${dep(id).e}</span><div><div class="bt"><b>${esc(dep(id).n)}</b><span>${plural(x.n,'vez','veces')}${x.min?' · '+x.min+' min':''}${x.km?' · '+fmt(x.km,1)+' km':''}</span></div><div class="bb"><i style="width:${Math.max(4,(x.min||x.n)/mx*100)}%"></i></div></div></div>`).join('')}</div></div>`}
+  h+=`<div class="card tocable" onclick="verDepHist(1)"><div class="ch"><h3>🗓 Últimos 30 días</h3><span class="cnt">${plural(ult.length,'actividad','actividades')}${tot?' · '+fmt(tot/60,1)+' h':''}</span></div><div class="bars">${L.map(([id,x])=>`<div class="br"><span class="be">${dep(id).e}</span><div><div class="bt"><b>${esc(dep(id).n)}</b><span>${plural(x.n,'vez','veces')}${x.min?' · '+x.min+' min':''}${x.km?' · '+fmt(x.km,1)+' km':''}</span></div><div class="bb"><i style="width:${Math.max(4,(x.min||x.n)/mx*100)}%"></i></div></div></div>`).join('')}</div><div class="vermas">Ver todo el historial ›</div></div>`}
+ else if(D.actividades.length)h+=`<button class="btn sec" onclick="verDepHist(1)">🗓 Ver todo el historial</button>`;
  const H2=[...D.actividades].sort((a,b)=>b.f.localeCompare(a.f)||(b.ts||0)-(a.ts||0));
  if(!H2.length)h+=vacio('🏅','Todavía no cargaste actividades','Tocá el deporte que hiciste. Si no está, usá «Otro deporte» y queda en la lista para la próxima.');
  else{let mes='';h+=H2.slice(0,UI.depMas?9999:40).map(a=>{const m=a.f.slice(0,7);let r='';if(m!==mes){mes=m;r=`<h3 class="mes">${cap(MESES[+m.slice(5)-1])} ${m.slice(0,4)}</h3>`}const d=dep(a.dep);
   return r+`<div class="item" onclick="abrirAct('${a.id}')"><div class="dia"><b>${pf(a.f).getDate()}</b><small>${DIAS3[pf(a.f).getDay()]}</small></div><div class="tx"><b>${d.e} ${esc(d.n)}</b><span class="det" style="font-weight:500;font-size:14px">${[a.min?a.min+' min':'',a.km?fmt(a.km,2)+' km':'',a.int?['','😌 Suave','🙂 Normal','🔥 Fuerte'][a.int]:''].filter(Boolean).join(' · ')||'&nbsp;'}</span>${a.nota?`<small>📝 ${esc(a.nota)}</small>`:''}</div><span class="go">›</span></div>`}).join('');
   if(H2.length>40&&!UI.depMas)h+=`<button class="lnk" onclick="UI.depMas=1;render()">Ver todas (${H2.length})</button>`}
  h+=`<button class="lnk" onclick="shListaDep()">✎ Editar la lista de deportes</button>`;return h}
+function verDepHist(v){UI.depHist=v?1:0;saveUI();render();window.scrollTo(0,0)}
+function setDepHP(p){UI.depHP=p;saveUI();render()}
+function setDepHD(d){UI.depHD=UI.depHD===d?'':d;saveUI();render()}
+function vDepHist(){const t=hoy(),P=UI.depHP||'todo';const dias={'30':29,'90':89,'180':182,'365':364}[P];const desde=dias!=null?addD(t,-dias):'';
+ let h=`<button class="volver" onclick="verDepHist(0)">‹ Deportes</button><h2 class="tit">🗓 Historial de actividades</h2>`;
+ h+=seg([['30','30 días'],['90','3 meses'],['180','6 meses'],['365','1 año'],['todo','Todo']],P,'setDepHP').replace('class="seg"','class="seg chico"');
+ const enP=D.actividades.filter(a=>(!desde||a.f>=desde)&&a.f<=t);const usados=[...new Set(enP.map(a=>a.dep))];
+ if(UI.depHD&&!usados.includes(UI.depHD))UI.depHD='';
+ if(usados.length>1)h+=`<div class="chips fil">${usados.map(id=>`<button class="chip${UI.depHD===id?' on':''}" onclick="setDepHD('${id}')">${dep(id).e} ${esc(dep(id).n)}</button>`).join('')}</div>`;
+ const L=enP.filter(a=>!UI.depHD||a.dep===UI.depHD).sort((a,b)=>b.f.localeCompare(a.f)||(b.ts||0)-(a.ts||0));
+ if(!L.length)return h+vacio('🗓','No hay actividades en este período','Probá con un período más largo.');
+ const min=L.reduce((a,x)=>a+(x.min||0),0),km=L.reduce((a,x)=>a+(x.km||0),0),dd=new Set(L.map(a=>a.f)).size;
+ h+=`<div class="stats3"><div><b>${L.length}</b><small>${L.length===1?'actividad':'actividades'}</small></div><div><b>${min?fmt(min/60,1):'–'}</b><small>horas</small></div><div><b>${km?fmt(km,1):dd}</b><small>${km?'km':'días activos'}</small></div></div>`;
+ if(!UI.depHD&&usados.length>1){const r={};L.forEach(a=>{const x=r[a.dep]=r[a.dep]||{n:0,min:0,km:0};x.n++;x.min+=a.min||0;x.km+=a.km||0});const R=Object.entries(r).sort((a,b)=>b[1].min-a[1].min||b[1].n-a[1].n);const mx=Math.max(...R.map(([,x])=>x.min||x.n));
+  h+=`<div class="card"><div class="bars">${R.map(([id,x])=>`<div class="br"><span class="be">${dep(id).e}</span><div><div class="bt"><b>${esc(dep(id).n)}</b><span>${plural(x.n,'vez','veces')}${x.min?' · '+fmt(x.min/60,1)+' h':''}${x.km?' · '+fmt(x.km,1)+' km':''}</span></div><div class="bb"><i style="width:${Math.max(4,(x.min||x.n)/mx*100)}%"></i></div></div></div>`).join('')}</div></div>`}
+ const porMes={};L.forEach(a=>{(porMes[a.f.slice(0,7)]=porMes[a.f.slice(0,7)]||[]).push(a)});
+ h+=Object.keys(porMes).sort().reverse().map(m=>{const A=porMes[m];const mm=A.reduce((a,x)=>a+(x.min||0),0);
+  return `<h3 class="mes">${cap(MESES[+m.slice(5)-1])} ${m.slice(0,4)} <span class="mest">${plural(A.length,'actividad','actividades')}${mm?' · '+fmt(mm/60,1)+' h':''}</span></h3>`+A.map(a=>{const d=dep(a.dep);return `<div class="item" onclick="abrirAct('${a.id}')"><div class="dia"><b>${pf(a.f).getDate()}</b><small>${DIAS3[pf(a.f).getDay()]}</small></div><div class="tx"><b>${d.e} ${esc(d.n)}</b><span class="det" style="font-weight:500;font-size:14px">${[a.min?a.min+' min':'',a.km?fmt(a.km,2)+' km':'',a.int?['','😌 Suave','🙂 Normal','🔥 Fuerte'][a.int]:''].filter(Boolean).join(' · ')||'&nbsp;'}</span>${a.nota?`<small>📝 ${esc(a.nota)}</small>`:''}</div><span class="go">›</span></div>`}).join('')}).join('');
+ return h+`<p class="hint" style="text-align:center">Tocá una actividad para cambiarla o borrarla.</p>`}
 function abrirAct(id,depId){const a=id?D.actividades.find(x=>x.id===id):null;if(id&&!a)return;SH={tipo:'act',id,dep:a?a.dep:depId,f:a?a.f:hoy(),int:a?a.int:0};const d=dep(SH.dep);
  const durs=[15,30,45,60,90,120];
- let h=shHead(d.e+' '+esc(d.n))+`<div id="shf">${fechaBar(SH.f,'shFecha')}</div>`;
+ let h=shHead(`<span id="atit">${d.e+' '+esc(d.n)}</span>`)+`<div id="shf">${fechaBar(SH.f,'shFecha')}</div>`;
+ if(a)h+=`<label class="lbl">🔁 ¿Qué deporte fue?</label><select id="adep" onchange="cambiarDepAct(this.value)">${D.deportes.filter(x=>!x.oculto||x.id===SH.dep).map(x=>`<option value="${x.id}" ${x.id===SH.dep?'selected':''}>${x.e} ${esc(x.n)}</option>`).join('')}</select>`;
  h+=`<label class="lbl">⏱ ¿Cuánto tiempo?</label><div class="opts" id="durs">${durs.map(m=>`<button class="${a&&a.min===m?'on':''}" onclick="setDur(this,${m})">${m<60?m+' min':m%60?Math.floor(m/60)+' h '+m%60:m/60+' h'}</button>`).join('')}</div><div class="inl"><input id="amin" inputmode="numeric" value="${a&&a.min!=null?a.min:''}" placeholder="–" oninput="marcarDur()"><span>minutos</span></div>`;
- if(d.km||(a&&a.km))h+=`<label class="lbl">📍 Distancia</label><div class="dosis"><div class="stp"><button type="button" onclick="paso(this,-0.5)">−</button><div class="sv"><input id="akm" inputmode="decimal" value="${vIn(a?a.km:null)}" placeholder="–"><small>km</small></div><button type="button" onclick="paso(this,0.5)">+</button></div></div>`;
+ h+=`<div id="akmw" style="${d.km||(a&&a.km)?'':'display:none'}">`;h+=`<label class="lbl">📍 Distancia</label><div class="dosis"><div class="stp"><button type="button" onclick="paso(this,-0.5)">−</button><div class="sv"><input id="akm" inputmode="decimal" value="${vIn(a?a.km:null)}" placeholder="–"><small>km</small></div><button type="button" onclick="paso(this,0.5)">+</button></div></div>`;h+=`</div>`;
  h+=`<label class="lbl">💥 ¿Qué tan intenso?</label><div class="int3" id="aint">${[[1,'😌','Suave'],[2,'🙂','Normal'],[3,'🔥','Fuerte']].map(([n,e,l])=>`<button class="${SH.int===n?'on':''}" onclick="SH.int=SH.int===${n}?0:${n};$$('#aint button').forEach((b,i)=>b.classList.toggle('on',SH.int===i+1))"><span>${e}</span>${l}</button>`).join('')}</div>`;
  h+=`<label class="lbl">📝 Nota (opcional)</label><textarea id="anota" rows="2" placeholder="Ej.: partido con amigos, ritmo 5:30">${esc(a?a.nota||'':'')}</textarea><button class="btn big dep" onclick="guardarAct()">✓ Guardar</button>`;
- if(a)h+=`<button class="lnk danger" onclick="borrarAct('${a.id}')">Eliminar esta actividad</button>`;abrirSheet(h)}
+ if(a)h+=`<button class="lnk danger" onclick="borrarAct('${a.id}')">🗑 Eliminar esta actividad</button>`;abrirSheet(h)}
+function cambiarDepAct(id){SH.dep=id;const d=dep(id);$('#atit').textContent=d.e+' '+d.n;if(d.km)$('#akmw').style.display=''}
 function shFecha(f){if(f>hoy())f=hoy();SH.f=f;$('#shf').innerHTML=fechaBar(f,'shFecha')}
 function setDur(b,m){$('#amin').value=m;elegir(b)}
 function marcarDur(){const v=num($('#amin').value);$$('#durs button').forEach(b=>b.classList.toggle('on',+b.getAttribute('onclick').match(/,(\d+)\)/)[1]===v))}
@@ -531,7 +588,7 @@ function serieMet(k){return medsOrden().filter(m=>m[k]!=null).map(m=>({f:m.f,y:m
 function deltaHTML(k,d){if(d==null||Math.abs(d)<0.05)return `<span class="dl neu">= igual</span>`;const m=METK[k];const cls=m.b===0?'neu':(d>0)===(m.b>0)?'bien':'mal';return `<span class="dl ${cls}">${d>0?'▲':'▼'} ${fmt(Math.abs(d),m.dec)}${m.u&&m.u!=='años'?' '+m.u:''}</span>`}
 function setPesoMet(k){UI.pesoMet=k;saveUI();render()}
 function setPesoR(r){UI.pesoR=r;saveUI();render()}
-function vPeso(){const L=medsOrden();let h=`<button class="btn big pes" onclick="abrirMed(null)">＋ Cargar medición de hoy</button>`;
+function vPeso(){const L=medsOrden();let h=`<button class="btn big pes" onclick="abrirMed(null)">＋ Cargar medición de hoy</button><button class="btn sec" onclick="shImpPeso()">🔗 Traer los datos de la app de mi balanza</button>`;
  if(!L.length)return h+vacio('⚖️','Todavía no hay mediciones','Cargá lo que marca tu balanza: peso, grasa, músculo, agua, hueso… Solo lo que tengas; lo demás puede quedar vacío.');
  const sp=serieMet('peso');if(sp.length){const u=sp[sp.length-1],p=sp[sp.length-2];const ref=sp.filter(x=>x.f<=addD(u.f,-28)).pop();
   h+=`<div class="card"><div class="hero"><div><small style="color:var(--ink2)">⚖️ Peso actual</small><div class="v">${fmt(u.y)} <small>kg</small></div></div><div class="d">${cap(hace(u.f))}<br>${p?deltaHTML('peso',u.y-p.y)+' vs anterior':''}${ref?'<br>'+deltaHTML('peso',u.y-ref.y)+' en un mes':''}</div></div></div>`}
@@ -640,6 +697,119 @@ function drawLine(el,pts,o){if(!el)return;if(pts.length<2){el.innerHTML=`<div cl
   tip.innerHTML=`<b>${fmt(pts[bi].y,dec)} ${o.u||''}</b><br>${cap(fLarga(pts[bi].f))}`;tip.style.left=Math.min(Math.max(px*r.width/W,70),r.width-70)+'px';tip.style.top=Math.max(0,py*r.height/H-58)+'px';tip.style.opacity=1};
  svg.addEventListener('pointermove',mover);svg.addEventListener('pointerdown',mover);svg.addEventListener('pointerleave',()=>{g.style.display='none';tip.style.opacity=0})}
 
+
+/* ---------- PESO: traer datos de otra app (Samsung Health, Zepp, Renpho, Fitdays…) ---------- */
+const IMPK={peso:['peso','weight','weightkg','pesokg','bodyweight','masacorporal'],grasa:['grasa','bodyfat','bodyfatrate','fatrate','grasacorporal','bodyfatpercentage','bfr','fat','porcentajedegrasa','grasacorporalpct'],musc:['musculo','musclemass','skeletalmusclemass','masamuscular','muscle','masamusculoesqueletica','musculoesqueletico','smm'],agua:['agua','water','totalbodywater','bodywater','waterrate','hidratacion','aguacorporal','tbw'],hueso:['hueso','bone','bonemass','masaosea','huesos','masaósea'],visc:['grasavisceral','visceralfat','vfalevel','visceral','vfa','visceralfatlevel'],prot:['proteina','protein','proteinrate'],imc:['imc','bmi'],bmr:['metabolismobasal','bmr','basalmetabolicrate','tmb','basalmetabolism','tasametabolicabasal'],edad:['edadmetabolica','metabolicage','bodyage','edadcorporal']};
+const IMPF=['starttime','fecha','date','datetime','fechayhora','measuredat','measurementtime','time','timestamp','dia','day','hora','createtime'];
+const IMPAPPS=[['samsung','Samsung Health','En Samsung Health tocá el menú (☰ o ⋮) → <b>Configuración</b> → <b>Descargar datos personales</b>. Se guarda en «Mis archivos», carpeta <b>Samsung Health</b>. Volvé acá, tocá <b>Elegir archivo</b> y elegí el que empieza con <b>com.samsung.health.weight</b>.'],
+ ['zepp','Zepp Life / Mi Fit / Zepp','En la app buscá <b>Perfil → Configuración → Exportar datos</b> (en algunas versiones está en <b>Cuenta</b> o <b>Privacidad</b>). Te da un <b>.zip</b>: elegilo acá con <b>Elegir archivo</b>, sin descomprimirlo.'],
+ ['renpho','Renpho','En Renpho buscá <b>Exportar datos</b> o <b>Compartir</b> en tu historial. Si te deja compartir, elegí <b>Mi Salud</b> y entra solo. Si lo guarda como archivo, elegilo acá con <b>Elegir archivo</b>.'],
+ ['otra','Otra app','Buscá en esa app <b>Exportar</b>, <b>Descargar datos</b> o <b>Compartir</b>. Sirve un archivo CSV, Excel (.xlsx), JSON o .zip. Si te deja compartir, elegí <b>Mi Salud</b>; si no, guardalo y elegilo acá.']];
+function shImpPesoHTML(){const ap=UI.pesoApp||'samsung';const a=IMPAPPS.find(x=>x[0]===ap)||IMPAPPS[0];
+ let h=shHead('Traer datos de otra app')+`<p class="hint">Así no tenés que copiar a mano lo que marca la balanza: entra el peso y todo lo demás que traiga (grasa, músculo, agua, hueso…).</p><label class="lbl">¿Qué app usás con la balanza?</label><div class="opts">${IMPAPPS.map(x=>`<button class="${x[0]===ap?'on':''}" onclick="UI.pesoApp='${x[0]}';saveUI();setSheet(shImpPesoHTML())">${x[1]}</button>`).join('')}</div>`;
+ h+=`<div class="card pasos"><b>1. Sacá los datos de ${a[1]}</b><p>${a[2]}</p></div>`;
+ h+=`<label class="btn big pes" style="display:flex;align-items:center;justify-content:center">📂 Elegir archivo<input type="file" multiple accept=".csv,.txt,.json,.zip,.xlsx,text/csv,application/zip,application/json" style="display:none" onchange="impArchivos(this.files,'archivo')"></label>`;
+ h+=`<div class="card pasos"><b>🔄 Para que entre solo, sin tocar nada</b><p>Todo archivo que quede en tu Drive, en <b>Mi Salud › 03 Peso y cuerpo › Importar</b>, se carga solo la próxima vez que abrís la app (y después pasa a «ya importados»). Sirve si la app de la balanza, o una app puente como <b>Health Sync</b>, guarda sus exportaciones en Drive.</p>${driveOn()?'':'<p class="err">Para esto primero hay que conectar Drive (en Respaldo).</p>'}</div>`;
+ h+=`<p class="hint">Si un día ya tenía una medición tuya, no se pisa: solo se completan los datos que le faltaban.</p>`;return h}
+function shImpPeso(){abrirSheet(shImpPesoHTML())}
+function nh(h){return norm(String(h).split('.').pop()).replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'')}
+function filasTexto(t){t=String(t).replace(/^\uFEFF/,'');const ls=t.split(/\r?\n/).filter(x=>x.trim());if(!ls.length)return [];
+ const sep=[';',',','\t'].map(c=>[c,(ls.slice(0,6).join('\n').match(new RegExp(c==='\t'?'\t':'\\'+c,'g'))||[]).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ return ls.map(l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===sep){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())})}
+function columnas(hd){const H=hd.map(nh);const col={};let cf=-1;
+ for(const f of IMPF){const i=H.indexOf(f);if(i>=0){cf=i;break}}if(cf<0)cf=H.findIndex(x=>IMPF.some(f=>x.startsWith(f)));
+ for(const [k,L] of Object.entries(IMPK)){const i=H.findIndex((x,j)=>!Object.values(col).includes(j)&&L.includes(x));if(i>=0)col[k]=i}
+ for(const [k,L] of Object.entries(IMPK)){if(col[k]!=null)continue;const i=H.findIndex((x,j)=>j!==cf&&!Object.values(col).includes(j)&&L.some(w=>w.length>=4&&x.startsWith(w))&&!(k!=='musc'&&k!=='hueso'&&k!=='peso'&&/mass$/.test(x)));if(i>=0)col[k]=i}
+ const lb=col.peso!=null&&/lb|lbs|libra/.test(norm(hd[col.peso]));return {cf,col,lb}}
+function fechaImp(v,dm){v=String(v||'').trim();if(!v)return null;let m;
+ if(/^\d{10}(\.\d+)?$/.test(v))return fISO(new Date(+v*1000));if(/^\d{13}$/.test(v))return fISO(new Date(+v));
+ if(m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+ if(m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;const [d,mo]=dm==='md'&&a<=12?[b,a]:[a,b];return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+ const t=Date.parse(v);return isNaN(t)?null:fISO(new Date(t))}
+function fISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function medsDeFilas(F){for(let h=0;h<Math.min(8,F.length);h++){const {cf,col,lb}=columnas(F[h]);if(cf<0||!Object.keys(col).length)continue;
+  const datos=F.slice(h+1).filter(r=>r.length>cf&&r[cf]);const dm=datos.some(r=>{const m=String(r[cf]).match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{2,4}/);return m&&+m[2]>12})?'md':'dm';
+  const out=[];for(const r of datos){const f=fechaImp(r[cf],dm);if(!f||f>hoy())continue;const o={f,_t:String(r[cf])};let n=0;for(const [k,i] of Object.entries(col)){let x=num(String(r[i]||'').replace(/[^\d,.\-]/g,''));if(x==null||x<=0)continue;if(k==='peso'&&lb)x=Math.round(x*0.45359237*10)/10;if(k==='peso'&&(x<20||x>350))continue;if((k==='grasa'||k==='agua'||k==='prot')&&x>100)continue;o[k]=Math.round(x*10)/10;n++}if(n)out.push(o)}
+  if(out.length)return out}
+ return []}
+async function filasXlsx(buf){const z=await leerZip(buf);const dec=new TextDecoder();const ss=z['xl/sharedStrings.xml']?[...new DOMParser().parseFromString(dec.decode(z['xl/sharedStrings.xml']),'application/xml').getElementsByTagName('si')].map(x=>x.textContent):[];
+ const hoja=Object.keys(z).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];if(!hoja)return [];const doc=new DOMParser().parseFromString(dec.decode(z[hoja]),'application/xml');
+ return [...doc.getElementsByTagName('row')].map(r=>{const o=[];[...r.getElementsByTagName('c')].forEach(c=>{const ref=c.getAttribute('r')||'';const col=ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1;const v=c.getElementsByTagName('v')[0];let t=v?v.textContent:(c.textContent||'');if(c.getAttribute('t')==='s')t=ss[+t]||'';else if(/^\d{5}(\.\d+)?$/.test(t)&&col===0)t=fISO(new Date(Math.round((+t-25569)*864e5)+new Date().getTimezoneOffset()*6e4));o[col<0?o.length:col]=t});return [...o].map(x=>x==null?'':String(x))})}
+async function medsDeArchivo(nombre,datos){const n=String(nombre||'').toLowerCase();
+ if(/\.zip$/.test(n)){const z=await leerZip(datos instanceof ArrayBuffer?datos:await new Blob([datos]).arrayBuffer());let out=[];const dec=new TextDecoder();
+  for(const k of Object.keys(z).sort((a,b)=>(/weight|body|peso/i.test(b)?1:0)-(/weight|body|peso/i.test(a)?1:0))){if(/\.(csv|txt)$/i.test(k)){const r=medsDeFilas(filasTexto(dec.decode(z[k])));if(r.length)out=out.concat(r)}}return out}
+ if(/\.xlsx$/.test(n))return medsDeFilas(await filasXlsx(datos instanceof ArrayBuffer?datos:await new Blob([datos]).arrayBuffer()));
+ const t=typeof datos==='string'?datos:new TextDecoder().decode(datos);
+ if(/^\s*[\[{]/.test(t)){try{let j=JSON.parse(t);if(!Array.isArray(j))j=j.mediciones||j.data||j.weight||Object.values(j).find(Array.isArray)||[];const ks=[...new Set(j.flatMap(o=>Object.keys(o||{})))];return medsDeFilas([ks,...j.map(o=>ks.map(k=>o[k]==null?'':String(o[k])))])}catch(e){}}
+ return medsDeFilas(filasTexto(t))}
+function unaPorDia(L){const m={};for(const x of L.sort((a,b)=>a._t.localeCompare(b._t))){const y=m[x.f];if(!y)m[x.f]={...x};else for(const k of Object.keys(IMPK))if(y[k]==null&&x[k]!=null)y[k]=x[k]}return Object.values(m).sort((a,b)=>a.f.localeCompare(b.f))}
+function planImp(L){let nuevas=0,completa=0,igual=0;for(const x of L){const ya=D.mediciones.filter(m=>m.f===x.f);if(!ya.length){nuevas++;continue}const m=ya[ya.length-1];if(Object.keys(IMPK).some(k=>x[k]!=null&&m[k]==null))completa++;else igual++}return {nuevas,completa,igual}}
+function aplicarImp(L,origen){for(const x of L){const ya=D.mediciones.filter(m=>m.f===x.f);if(ya.length){const m=ya[ya.length-1];for(const k of Object.keys(IMPK))if(m[k]==null&&x[k]!=null)m[k]=x[k];continue}
+  const m={id:uid(),f:x.f,nota:'Traído de '+origen,ts:Date.now(),imp:1};for(const k of Object.keys(IMPK))m[k]=x[k]??null;D.mediciones.push(m)}}
+let IMP=null;
+async function impArchivos(files,como){files=[...files||[]];if(!files.length)return;toast('Leyendo…','',null,8000);let L=[],malos=[];
+ for(const f of files){try{const r=await medsDeArchivo(f.name,/\.(zip|xlsx)$/i.test(f.name)?await f.arrayBuffer():await f.text());if(r.length)L=L.concat(r);else malos.push(f.name)}catch(e){malos.push(f.name)}}
+ L=unaPorDia(L);$('#toast').classList.remove('on');
+ if(!L.length)return abrirSheet(shHead('Traer datos de otra app','shImpPeso()')+`<p class="err">No encontré mediciones en ${esc(malos.join(', ')||'el archivo')}.</p><p class="hint">Tiene que tener una columna con la fecha y otra con el peso. Si me pasás el archivo, lo ajusto para que lo lea.</p>`);
+ IMP={L,origen:files.length===1?files[0].name:files.length+' archivos'};const p=planImp(L);const ks=Object.keys(IMPK).filter(k=>L.some(x=>x[k]!=null));
+ abrirSheet(shHead('Revisá antes de cargar','shImpPeso()')+`<div class="card"><p style="margin-top:0">Encontré <b>${plural(L.length,'medición','mediciones')}</b>, del <b>${fCorta(L[0].f)}</b> al <b>${fCorta(L[L.length-1].f)}</b>.</p><p>Trae: ${ks.map(k=>METK[k].ic+' '+METK[k].n).join(' · ')}</p><ul class="impres"><li>🆕 ${plural(p.nuevas,'día nuevo','días nuevos')}</li>${p.completa?`<li>➕ ${plural(p.completa,'día','días')} que ya tenías: solo se completa lo que faltaba</li>`:''}${p.igual?`<li>✓ ${plural(p.igual,'día','días')} ya estaban cargados</li>`:''}</ul>${malos.length?`<p class="err">No pude leer: ${esc(malos.join(', '))}</p>`:''}</div><div class="card"><b>Las últimas:</b>${L.slice(-5).reverse().map(x=>`<div class="impf"><span>${fCorta(x.f)}</span><span>${ks.slice(0,3).map(k=>x[k]!=null?fmt(x[k],METK[k].dec)+(METK[k].u?' '+METK[k].u:''):'').filter(Boolean).join(' · ')}</span></div>`).join('')}</div>`+(p.nuevas+p.completa?`<button class="btn big pes" onclick="confirmarImp()">✓ Cargar</button>`:'<p class="hint">No hay nada nuevo para cargar.</p>'))}
+function confirmarImp(){if(!IMP)return;const {L,origen}=IMP;IMP=null;cerrarSheet().then(()=>{UI.tab='peso';saveUI();conDeshacer('✓ Mediciones cargadas',()=>aplicarImp(L,origen))})}
+async function impDeDrive(){if(!driveOn())return;try{const r=await dGet({action:'imp_lista'});if(!r.ok||!r.archivos||!r.archivos.length)return;let L=[];const ids=[];
+  for(const a of r.archivos){ids.push(a.id);try{L=L.concat(await medsDeArchivo(a.n,a.txt))}catch(e){}}
+  L=unaPorDia(L);const p=planImp(L);if(p.nuevas+p.completa){conDeshacer('⚖️ Entraron '+plural(p.nuevas+p.completa,'medición','mediciones')+' desde tu Drive',()=>aplicarImp(L,'Drive (carpeta Importar)'))}
+  await dPost({action:'imp_ok',ids})}catch(e){}}
+async function leerCompartido(){const m=location.search.match(/compartido=(\d+)/);if(!m)return;history.replaceState(null,'',location.pathname);
+ try{const c=await caches.open('compartido');const ks=await c.keys();const files=[];for(const k of ks){const r=await c.match(k);const b=await r.blob();files.push(new File([b],decodeURIComponent(r.headers.get('x-nombre')||'archivo.csv')));await c.delete(k)}
+  if(files.length){UI.tab='peso';saveUI();render();impArchivos(files,'compartido')}}catch(e){toast('⚠️ No pude leer lo que compartiste')}}
+
+
+/* ---------- DOT: acceso con su propio link, cambios con antes y después ---------- */
+function urlApp(){return location.origin+location.pathname.replace(/index\.html$/,'')}
+function linkDot(){return META.dotK&&driveOn()?new URL('dot.html',urlApp()).href+'#k='+encodeURIComponent(META.dotK)+'&ep='+encodeURIComponent(META.driveUrl):''}
+function textoDot(){return 'Hola DOT. Este es tu acceso a Mi Salud, mi app de salud (gimnasio, deportes, peso, suplementos y documentos):\n'+linkDot()+'\n\nAbrilo y seguí las instrucciones de la página: con «Leer» ves los datos y con «Enviar» cargás, modificás o eliminás lo que te pida, y también podés dejarme documentos (planes, informes). Todo queda guardado en mi Drive al instante y me aparece en la app.'}
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'✓ Copiado')}catch(e){prompt('Copialo desde acá:',t)}}
+async function compartir(t,titulo){if(navigator.share){try{await navigator.share({title:titulo||'Mi Salud',text:t});return}catch(e){if(e.name==='AbortError')return}}copiar(t)}
+function vEnlaces(){const u=urlApp();return `<div class="card"><div class="ch"><h3>🔗 Enlace de la app</h3></div><p class="hint" style="margin-top:0">Abre Mi Salud en cualquier navegador, aunque no esté instalada.</p><div class="lkbox">${esc(u)}</div><div class="row2"><button class="btn sec" onclick="copiar('${u}')">📋 Copiar</button><button class="btn sec" onclick="compartir('${u}','Mi Salud')">📤 Compartir</button></div></div>`}
+function vDot(){let h=`<div class="card"><div class="ch"><h3>🤖 Acceso de DOT</h3></div>`;
+ if(!driveOn())return h+`<p class="hint" style="margin-top:0">DOT entra a tus datos a través de tu Drive. Primero conectá Drive (más abajo).</p></div>`;
+ if(!META.dotK)return h+`<p style="margin-top:0">Un link para que DOT pueda ver, cargar, modificar y borrar datos y dejarte documentos. Lo que hace queda anotado acá abajo y lo podés deshacer.</p><button class="btn big gym" onclick="dotClave(false)">Crear el link de DOT</button></div>`;
+ const L=linkDot();h+=`<p class="okline" style="margin-top:0">✓ DOT tiene permiso</p><div class="lkbox">${esc(L.slice(0,64))}…</div><div class="row2"><button class="btn sec" onclick="copiar(textoDot(),'✓ Copiado el mensaje con el link')">📋 Copiar para DOT</button><button class="btn sec" onclick="compartir(textoDot(),'Acceso a Mi Salud')">📤 Compartir</button></div><button class="lnk" onclick="copiar(linkDot(),'✓ Copiado el link solo')">Copiar el link solo</button>`;
+ const H=[...D.dotLog].reverse().slice(0,10);
+ if(H.length)h+=`<h3 class="mes" style="margin-top:6px">Lo último que hizo DOT</h3>`+H.map(x=>`<div class="dotrow${x.deshecho?' des':''}"><div><b>${horaRel(Date.parse(x.ts))}</b> · ${plural(x.n,'cambio','cambios')}${x.nota?' · '+esc(x.nota):''}<small>${esc(resumenDot(x))}</small></div>${x.cambios&&!x.deshecho?`<button class="btn sec" onclick="deshacerDot('${x.id}')">Deshacer</button>`:x.deshecho?'<span class="dl neu">deshecho</span>':''}</div>`).join('');
+ else h+=`<p class="hint">Todavía no hizo cambios. Cuando los haga, los vas a ver acá.</p>`;
+ h+=`<div class="row2" style="margin-top:8px"><button class="btn sec" onclick="traerDot(true)">🔄 Ver si hay novedades</button><button class="btn sec" onclick="dotClave(true)">🔑 Cambiar el link</button></div><button class="lnk danger" onclick="dotQuitar()">Quitarle el permiso a DOT</button>`;
+ return h+`</div>`}
+const TNOM={gym:'entrenamiento',actividades:'actividad',mediciones:'medición',suplementos:'suplemento',tomas:'toma',documentos:'documento',ejercicios:'ejercicio',deportes:'deporte'};
+function resumenDot(x){if(!x.cambios)return '';return x.cambios.map(c=>(c.antes?c.despues?'✎ ':'🗑 ':'＋ ')+TNOM[c.tabla]+(c.despues&&(c.tabla==='documentos'?c.despues.t:c.despues.n)?' «'+(c.tabla==='documentos'?c.despues.t:c.despues.n)+'»':c.despues&&c.despues.f?' '+fCorta(c.despues.f):c.antes&&c.antes.f?' '+fCorta(c.antes.f):'')).slice(0,4).join(' · ')+(x.cambios.length>4?' …':'')}
+async function dotClave(nueva){if(nueva&&!confirm('El link viejo deja de andar y DOT va a necesitar el nuevo. ¿Cambiarlo?'))return;toast('Un momento…','',null,15000);
+ try{const r=await dPost({action:'dot_clave',nueva:!!nueva});if(!r.ok)throw Error(r.error);META.dotK=r.k;saveMeta();render();toast(nueva?'✓ Link nuevo: pasáselo a DOT':'✓ Listo. Tocá «Copiar para DOT» y mandáselo')}catch(e){toast('⚠️ '+errDrive(e))}}
+async function dotQuitar(){if(!confirm('DOT ya no va a poder entrar ni cambiar nada. ¿Quitarle el permiso?'))return;try{const r=await dPost({action:'dot_clave',quitar:true});if(!r.ok)throw Error(r.error);delete META.dotK;saveMeta();render();toast('Permiso quitado')}catch(e){toast('⚠️ '+errDrive(e))}}
+function aplicarCambio(c,deshacer){const reg=deshacer?c.antes:c.despues;
+ if(c.tabla==='tomas'){const t=D.tomas[c.f]=D.tomas[c.f]||{};if(reg)t[c.id]=reg;else delete t[c.id];if(!Object.keys(t).length)delete D.tomas[c.f];return}
+ const L=D[c.tabla]=D[c.tabla]||[];const k=L.findIndex(x=>x.id===c.id);if(!reg){if(k>=0)L.splice(k,1);return}
+ const r=JSON.parse(JSON.stringify(reg));
+ if(c.tabla==='gym'&&k>=0){const con=new Set([c.antes,c.despues].flatMap(s=>(s&&s.items||[]).map(i=>i.id)));(L[k].items||[]).forEach(i=>{if(!con.has(i.id))r.items.push(i)})}
+ if(k>=0)L[k]=r;else L.push(r)}
+function recibirDot(envios){const vistos=new Set(D.dotLog.map(x=>x.id));const nuevos=envios.filter(e=>!vistos.has(e.id)&&!e.deshecho);if(!nuevos.length)return 0;
+ let n=0;for(const e of nuevos){e.cambios.forEach(c=>aplicarCambio(c));n+=e.cambios.length;D.dotLog.push({id:e.id,ts:e.ts,n:e.cambios.length,nota:e.nota||'',cambios:e.cambios})}
+ D.dotLog.forEach((x,i)=>{if(i<D.dotLog.length-40)delete x.cambios});reindex();guardar();if($('#shw').classList.contains('hidden'))render();
+ toast('🤖 DOT hizo '+plural(n,'cambio','cambios'),'Ver',()=>{ir('resp')},7000);return n}
+async function traerDot(avisar){if(!driveOn())return;DRV.dotTs=Date.now();try{const r=await dGet({action:'dot_nov'});if(!r.ok)throw Error(r.error);const n=recibirDot(r.envios||[]);if(avisar&&!n)toast('No hay novedades de DOT')}catch(e){if(avisar)toast('⚠️ '+errDrive(e))}}
+function deshacerDot(id){const x=D.dotLog.find(e=>e.id===id);if(!x||!x.cambios)return;if(!confirm('¿Deshacer lo que hizo DOT en ese envío? ('+resumenDot(x)+')'))return;
+ [...x.cambios].reverse().forEach(c=>aplicarCambio(c,true));x.deshecho=new Date().toISOString();reindex();guardar();render();toast('Deshecho');dPost({action:'dot_deshacer',id}).catch(()=>{})}
+
+/* ---------- DOCUMENTOS (los deja DOT o los escribe uno) ---------- */
+function nombreDoc(d){return (d.f+' '+d.t).replace(/[\/\\:*?"<>|]/g,'_').slice(0,90)+'.txt'}
+function docsOrden(){return [...D.documentos].sort((a,b)=>b.f.localeCompare(a.f)||(b.ts||0)-(a.ts||0))}
+function cardDocs(){const L=docsOrden();if(!L.length)return '';return `<div class="card"><div class="ch"><h3>📄 Documentos</h3><span class="cnt">${L.length}</span></div>${L.slice(0,3).map(filaDoc).join('')}${L.length>3?`<button class="lnk" onclick="shDocs()">Ver todos (${L.length})</button>`:''}</div>`}
+function filaDoc(d){return `<button class="erow" onclick="abrirDoc('${d.id}')"><span style="font-size:24px">${d.autor==='DOT'?'🤖':'📝'}</span><div class="tx"><b>${esc(d.t)}</b><small>${fCorta(d.f)}${d.autor?' · '+esc(d.autor):''}</small></div><span class="go">›</span></button>`}
+function shDocs(){const h=shHead('Documentos')+`<p class="hint">Planes, rutinas, informes. Los puede dejar DOT o los podés escribir vos.</p>`+docsOrden().map(filaDoc).join('')+`<button class="btn sec" onclick="abrirDoc(null)">＋ Escribir un documento</button>`;if($('#shw').classList.contains('hidden'))abrirSheet(h);else setSheet(h)}
+function abrirDoc(id){const d=id?D.documentos.find(x=>x.id===id):null;SH={tipo:'doc',id};
+ const h=shHead(d?'Documento':'Documento nuevo','shDocs()')+`<input id="dt" value="${esc(d?d.t:'')}" placeholder="Título" style="font-weight:700;font-size:18px"><small class="hint">${d?fCorta(d.f)+(d.autor?' · '+esc(d.autor):''):''}</small><textarea id="dtx" rows="14" placeholder="Escribí acá…">${esc(d?d.txt||'':'')}</textarea><button class="btn big gym" onclick="guardarDoc()">✓ Guardar</button>${d?`<button class="btn sec" onclick="compartir(D.documentos.find(x=>x.id==='${d.id}').t+'\\n\\n'+D.documentos.find(x=>x.id==='${d.id}').txt,'Documento')">📤 Compartir</button><button class="lnk danger" onclick="borrarDoc('${d.id}')">🗑 Eliminar este documento</button>`:''}`;
+ if($('#shw').classList.contains('hidden'))abrirSheet(h);else setSheet(h)}
+function guardarDoc(){const t=$('#dt').value.trim();if(!t)return toast('Poné un título');let d=SH.id?D.documentos.find(x=>x.id===SH.id):null;if(!d){d={id:uid(),f:hoy(),autor:'Yo'};D.documentos.push(d)}Object.assign(d,{t,txt:$('#dtx').value,ts:Date.now()});guardar();cerrarSheet();render();toast('✓ Documento guardado')}
+function borrarDoc(id){cerrarSheet();conDeshacer('Documento eliminado',()=>{D.documentos=D.documentos.filter(x=>x.id!==id)})}
+
 /* ---------- RESPALDO ---------- */
 let H=null,HOK=false,PEND=false,TCARP;
 const SOPORTA_CARPETA='showDirectoryPicker' in window;
@@ -669,12 +839,13 @@ function arbol(){const j=o=>JSON.stringify(o,null,1);const L=[];
  L.push({r:['LEEME.txt'],d:leeme()});
  L.push({r:[CARP.gym,'entrenamientos.json'],d:j({ejercicios:D.ejercicios,sesiones:gymOrden()})},{r:[CARP.gym,'series.csv'],d:csv(gym)});
  L.push({r:[CARP.dep,'actividades.json'],d:j({deportes:D.deportes,actividades:D.actividades})},{r:[CARP.dep,'actividades.csv'],d:csv(act)});
+ if(D.documentos.length){L.push({r:[CARP.docs,'documentos.json'],d:j(D.documentos)});D.documentos.forEach(d=>L.push({r:[CARP.docs,nombreDoc(d)],d:d.t+'\n'+d.f+(d.autor?' · '+d.autor:'')+'\n\n'+(d.txt||'')}))}
  L.push({r:[CARP.peso,'mediciones.json'],d:j(medsOrden())},{r:[CARP.peso,'mediciones.csv'],d:csv(med)});
  L.push({r:[CARP.sup,'suplementos.json'],d:j({suplementos:D.suplementos,tomas:D.tomas,cambios:D.cambios})},{r:[CARP.sup,'suplementos.csv'],d:csv(sup)},{r:[CARP.sup,'tomas.csv'],d:csv(tom)});
  L.push({r:[CARP.resp,'respaldo_'+hoy()+'.json'],d:j(D)});return L}
 function nombreFoto(s){return slug(s.n+(s.marca?' '+s.marca:''))+'_'+s.foto+'.jpg'}
 async function fotosArbol(){const L=[];for(const s of D.suplementos)if(s.foto){const b=await idbGet('fotos',s.foto).catch(()=>null);if(b)L.push({r:[CARP.sup,CARP.fotos,nombreFoto(s)],d:b,foto:s.foto})}return L}
-function leeme(){return `MI ENTRENO — carpeta de respaldo
+function leeme(){return `MI SALUD — carpeta de respaldo
 Actualizado: ${new Date().toLocaleString('es-AR')}
 
 La app guarda sola en esta carpeta cada vez que cargás algo.
@@ -703,10 +874,10 @@ async function leerZip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let
   const ini=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);const data=u.subarray(ini,ini+cz);
   if(met===0)out[name]=data;else if(met===8)out[name]=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
  return out}
-async function armarZip(){const files=[];for(const a of [...arbol(),...await fotosArbol()])files.push({name:CARP.raiz+'/'+a.r.join('/'),data:a.d instanceof Blob?new Uint8Array(await a.d.arrayBuffer()):bytes(a.d)});const n='Mi Entreno respaldo '+hoy()+'.zip';return new File([hacerZip(files)],n,{type:'application/zip'})}
+async function armarZip(){const files=[];for(const a of [...arbol(),...await fotosArbol()])files.push({name:CARP.raiz+'/'+a.r.join('/'),data:a.d instanceof Blob?new Uint8Array(await a.d.arrayBuffer()):bytes(a.d)});const n='Mi Salud respaldo '+hoy()+'.zip';return new File([hacerZip(files)],n,{type:'application/zip'})}
 async function descargarZip(){const f=await armarZip();const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);META.zipTs=Date.now();saveMeta();render();toast('✓ Descargado: '+f.name)}
 async function compartirZip(){const f=await armarZip();if(!(navigator.canShare&&navigator.canShare({files:[f]})))return descargarZip();try{await navigator.share({files:[f],title:f.name});META.zipTs=Date.now();saveMeta();render()}catch(e){if(e.name!=='AbortError')toast('No se pudo compartir')}}
-function aplicarRespaldo(obj,fotos,origen){if(!obj||!Array.isArray(obj.gym)||!Array.isArray(obj.suplementos))throw Error('El archivo no es un respaldo de Mi Entreno');
+function aplicarRespaldo(obj,fotos,origen){if(!obj||!Array.isArray(obj.gym)||!Array.isArray(obj.suplementos))throw Error('El archivo no es un respaldo de Mi Salud');
  const r=[obj.gym.length+' entrenamientos',obj.actividades?.length+' actividades',obj.mediciones?.length+' mediciones',obj.suplementos.length+' suplementos'].join(', ');
  if(!confirm('Restaurar '+origen+'\n('+r+').\n\nLo que hay ahora en la app se reemplaza. ¿Seguir?'))return false;
  const prev=JSON.stringify(D);D=migrar(obj);reindex();guardar();for(const [id,b] of Object.entries(fotos||{}))idbSet('fotos',id,b).catch(()=>{});render();toast('✓ Datos restaurados','Deshacer',()=>{D=migrar(JSON.parse(prev));reindex();guardar();render()});return true}
@@ -718,7 +889,7 @@ function importarMiRutina(j){const L=j.suplementos||[];let n=0;const t=hoy();
   const cargado=x._ts?fCorta(fk(new Date(x._ts))):'';const id=uid();D.suplementos.push({id,n:nom,marca:'',cant,u,mom,dias:[],nota:x.notas||'',per:[{d:t,h:null}],ts:Date.now()});D.cambios.push({f:t,s:id,n:nom,t:'Traído de Mi Rutina',d:[cant!=null?fmt(cant,2)+' '+u:'',cargado?'cargado allá el '+cargado:''].filter(Boolean).join(' · ')});n++}
  guardar();render();toast(n?'✓ Traje '+plural(n,'suplemento','suplementos')+' de Mi Rutina':'No había suplementos nuevos para traer')}
 async function archivoRestaurar(inp){const f=inp.files[0];inp.value='';if(!f)return;try{
- if(/\.zip$/i.test(f.name)||f.type.includes('zip')){const z=await leerZip(await f.arrayBuffer());const k=Object.keys(z).filter(n=>/respaldo_\d{4}-\d\d-\d\d\.json$/.test(n)).sort().pop();if(!k)throw Error('El .zip no tiene un respaldo de Mi Entreno');
+ if(/\.zip$/i.test(f.name)||f.type.includes('zip')){const z=await leerZip(await f.arrayBuffer());const k=Object.keys(z).filter(n=>/respaldo_\d{4}-\d\d-\d\d\.json$/.test(n)).sort().pop();if(!k)throw Error('El .zip no tiene un respaldo de Mi Salud');
   const fotos={};for(const n in z){const m=n.match(/\/fotos\/.*_([a-z0-9]+)\.jpg$/i);if(m)fotos[m[1]]=new Blob([z[n]],{type:'image/jpeg'})}aplicarRespaldo(JSON.parse(new TextDecoder().decode(z[k])),fotos,'el respaldo del '+fCorta(k.match(/(\d{4}-\d\d-\d\d)/)[1]));return}
  const j=JSON.parse(await f.text());if(Array.isArray(j.gym))return aplicarRespaldo(j,null,'el archivo «'+f.name+'»');if(Array.isArray(j.suplementos)&&j.suplementos.some(s=>s.nombre))return importarMiRutina(j);throw Error('No reconozco ese archivo')}catch(e){toast('⚠️ '+e.message)}}
 async function restaurarCarpeta(){if(!H||!HOK)return toast('Primero conectá la carpeta');try{const dir=await H.getDirectoryHandle(CARP.resp);const ns=[];for await(const [n] of dir.entries())if(/^respaldo_\d{4}-\d\d-\d\d\.json$/.test(n))ns.push(n);if(!ns.length)throw Error('No hay respaldos en la carpeta');ns.sort();const n=ns.pop();
@@ -738,7 +909,7 @@ async function subirDrive(avisar){if(!driveOn())return;if(DRV.subiendo){programa
  try{const files=arbol().filter(a=>a.r[0]!==CARP.resp).map(a=>({r:a.r,d:a.d}));const r=await dPost({action:'save',data:D,files,hoy:hoy()});
   if(!r.ok){if(r.error==='vacio'){DRV.subiendo=false;META.drivePend=false;saveMeta();DRV.estado='';marcarEstado();if(confirm('Tu Drive tiene '+r.total+' registros guardados y este celular está vacío.\n\n¿Traer los datos desde Drive?'))restaurarDrive();return}throw Error(r.error)}
   const hechas=new Set(META.fotosDrive||[]);for(const f of await fotosArbol()){if(hechas.has(f.foto))continue;const x=await dPost({action:'foto',nombre:f.r[f.r.length-1],b64:await blobB64(f.d)});if(x.ok)hechas.add(f.foto)}
-  META.fotosDrive=[...hechas];META.driveTs=Date.now();META.drivePend=false;META.driveErr='';DRV.estado='ok';saveMeta();if(avisar)toast('✓ Guardado en tu Drive')}
+  if(r.dot&&r.dot.length)recibirDot(r.dot);META.fotosDrive=[...hechas];META.driveTs=Date.now();META.drivePend=false;META.driveErr='';DRV.estado='ok';saveMeta();if(avisar)toast('✓ Guardado en tu Drive')}
  catch(e){DRV.estado='error';META.driveErr=errDrive(e);saveMeta();if(avisar)toast('⚠️ No se pudo guardar en Drive: '+META.driveErr)}
  DRV.subiendo=false;marcarEstado();if(UI.tab==='resp'&&$('#shw').classList.contains('hidden'))render()}
 async function traerFotosDrive(nombres){const fotos={};for(const n of nombres||[]){const m=n.match(/_([a-z0-9]+)\.jpg$/i);if(!m)continue;if(await idbGet('fotos',m[1]).catch(()=>null))continue;try{const x=await dGet({action:'foto',n});if(x.ok)fotos[m[1]]=new Blob([Uint8Array.from(atob(x.b64),c=>c.charCodeAt(0))],{type:'image/jpeg'})}catch(e){}}return fotos}
@@ -751,24 +922,24 @@ async function conectarDrive(url,key,silencioso){url=String(url||'').trim();key=
  try{const p=await dGet({action:'ping'});if(!p.ok)throw Error(p.error);const l=await dGet({action:'load'});saveMeta();
   if(l.data&&totalD(l.data)&&!totalD(D)){D=migrar(l.data);reindex();localStorage.setItem(LS,JSON.stringify(D));idbSet('kv','db',D).catch(()=>{});META.fotosDrive=D.suplementos.filter(s=>s.foto).map(s=>s.foto);META.driveTs=Date.now();saveMeta();render();toast('✓ Drive conectado: traje tus datos');
    const fotos=await traerFotosDrive(l.fotos);for(const [id,b] of Object.entries(fotos))await idbSet('fotos',id,b).catch(()=>{});render()}
-  else{render();await subirDrive(false);toast('✓ Drive conectado. Todo se guarda solo en la carpeta «Mi Entreno»')}}
+  else{render();await subirDrive(false);toast('✓ Drive conectado. Todo se guarda solo en la carpeta «Mi Salud»')}}
  catch(e){META.driveUrl=prev.u;META.driveKey=prev.k;saveMeta();render();if(!silencioso)toast('⚠️ No pude conectar: '+errDrive(e))}}
 function desconectarDrive(){if(!confirm('¿Dejar de guardar en Drive desde este celular? Lo que ya está en Drive no se borra.'))return;delete META.driveUrl;delete META.driveKey;delete META.drivePend;saveMeta();render()}
 async function shVersiones(){abrirSheet(shHead('Copias anteriores en Drive')+'<p class="hint">Buscando…</p>');try{const r=await dGet({action:'lista'});if(!r.ok)throw Error(r.error);
  setSheet(shHead('Copias anteriores en Drive')+`<p class="hint">Hay una copia completa por día. Tocá una para volver a ese día (lo de ahora queda guardado y se puede deshacer).</p>`+r.respaldos.map(n=>{const f=n.match(/(\d{4}-\d\d-\d\d)/)[1];return `<button class="erow" onclick="cerrarSheet().then(()=>restaurarDrive('${n}'))"><span style="font-size:24px">🗓</span><div class="tx"><b>${cap(fLarga(f))}</b><small>${hace(f)}</small></div><span class="go">›</span></button>`}).join(''))}catch(e){setSheet(shHead('Copias anteriores en Drive')+`<p class="err">${esc(errDrive(e))}</p>`)}}
 function leerEnlaceDrive(){const m=location.hash.match(/drive=([^&]+)&k=([^&]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);conectarDrive(decodeURIComponent(m[1]),decodeURIComponent(m[2]))}
 window.addEventListener('online',()=>{if(META.drivePend)programarDrive(1000)});
-function treeHTML(){return `<div class="tree">📁 <b>${CARP.raiz}</b><div>📁 ${CARP.gym} <span>— entrenamientos y series</span></div><div>📁 ${CARP.dep} <span>— fútbol, trotar, bici…</span></div><div>📁 ${CARP.peso} <span>— balanza</span></div><div>📁 ${CARP.sup} <span>— lista, tomas</span><div>📁 ${CARP.fotos}</div></div><div>📁 ${CARP.resp} <span>— uno por día, con todo</span></div><div>📄 datos.json · LEEME.txt</div></div>`}
+function treeHTML(){return `<div class="tree">📁 <b>${CARP.raiz}</b><div>📁 ${CARP.gym} <span>— entrenamientos y series</span></div><div>📁 ${CARP.dep} <span>— fútbol, trotar, bici…</span></div><div>📁 ${CARP.peso} <span>— balanza</span></div><div>📁 ${CARP.sup} <span>— lista, tomas</span><div>📁 ${CARP.fotos}</div></div><div>📁 ${CARP.resp} <span>— uno por día, con todo</span></div><div>📁 ${CARP.docs} <span>— planes e informes</span></div><div>📁 07 DOT <span>— lo que cambió DOT</span></div><div>📄 datos.json · LEEME.txt</div></div>`}
 function vDrive(){let h=`<div class="card"><div class="ch"><h3>☁️ Google Drive</h3></div>`;
- if(!driveOn())h+=`<p style="margin-top:0">Cada cosa que cargás se copia sola a la carpeta <b>Mi Entreno</b> de tu Drive, ordenada por secciones.</p><p class="hint">Para conectarlo tocá el enlace de conexión que te pasé (se hace una sola vez). O pegá acá los datos:</p><input id="durl" placeholder="Enlace del script (https://script.google.com/…)" style="margin-bottom:8px"><input id="dkey" placeholder="Clave"><button class="btn big gym" onclick="conectarDrive($('#durl').value,$('#dkey').value)">Conectar Drive</button>`;
- else{h+=DRV.estado==='error'?`<p class="err">⚠️ ${esc(META.driveErr||'Sin conexión')}. Se reintenta solo cuando vuelva la señal.</p>`:`<p class="okline">✓ Conectado. Se guarda solo en la carpeta «Mi Entreno» de tu Drive.${META.driveTs?'<br><small style="color:var(--ink2);font-weight:400">Último guardado: '+horaRel(META.driveTs)+(META.drivePend?' · hay cambios por subir':'')+'</small>':''}</p>`;
+ if(!driveOn())h+=`<p style="margin-top:0">Cada cosa que cargás se copia sola a la carpeta <b>Mi Salud</b> de tu Drive, ordenada por secciones.</p><p class="hint">Para conectarlo tocá el enlace de conexión que te pasé (se hace una sola vez). O pegá acá los datos:</p><input id="durl" placeholder="Enlace del script (https://script.google.com/…)" style="margin-bottom:8px"><input id="dkey" placeholder="Clave"><button class="btn big gym" onclick="conectarDrive($('#durl').value,$('#dkey').value)">Conectar Drive</button>`;
+ else{h+=DRV.estado==='error'?`<p class="err">⚠️ ${esc(META.driveErr||'Sin conexión')}. Se reintenta solo cuando vuelva la señal.</p>`:`<p class="okline">✓ Conectado. Se guarda solo en la carpeta «Mi Salud» de tu Drive.${META.driveTs?'<br><small style="color:var(--ink2);font-weight:400">Último guardado: '+horaRel(META.driveTs)+(META.drivePend?' · hay cambios por subir':'')+'</small>':''}</p>`;
   h+=`<div class="row2"><button class="btn sec" onclick="subirDrive(true)">⬆️ Guardar ahora</button><button class="btn sec" onclick="restaurarDrive()">⬇️ Traer de Drive</button></div><button class="lnk" onclick="shVersiones()">🕘 Volver a una copia de otro día</button><button class="lnk danger" onclick="desconectarDrive()">Desconectar Drive de este celular</button>`}
  return h+treeHTML()+`</div>`}
-function vResp(){let h=`<h2 class="tit">💾 Respaldo</h2><p class="hint">Todo queda guardado en el celular apenas lo cargás, y además se copia a tu Google Drive.</p>`+vDrive();
+function vResp(){let h=`<h2 class="tit">💾 Respaldo y enlaces</h2><p class="hint">Todo queda guardado en el celular apenas lo cargás, y además se copia a tu Google Drive.</p>`+vEnlaces()+vDot()+vDrive();
  if(!SOPORTA_CARPETA&&!H){h+=vRespResto();return h}
  h+=`<div class="card"><div class="ch"><h3>📁 Carpeta en el celular <small style="color:var(--ink2);font-weight:400">(opcional)</small></h3></div>`;
  if(!SOPORTA_CARPETA)h+=`<p class="hint">Este navegador no permite que la app escriba en una carpeta. Usá el respaldo .zip de abajo: trae las mismas carpetas adentro.</p>`;
- else if(!H)h+=`<p>Elegí dónde guardar (recomendado: <b>Documentos</b>). Adentro se crea la carpeta <b>Mi Entreno</b> y se mantiene al día sola.</p><button class="btn big gym" onclick="elegirCarpeta()">📁 Elegir carpeta</button>`;
+ else if(!H)h+=`<p>Elegí dónde guardar (recomendado: <b>Documentos</b>). Adentro se crea la carpeta <b>Mi Salud</b> y se mantiene al día sola.</p><button class="btn big gym" onclick="elegirCarpeta()">📁 Elegir carpeta</button>`;
  else if(!HOK)h+=`<p>📁 <b>${esc(META.carpetaPadre||'')}${META.carpetaPadre&&META.carpetaPadre!==H.name?' / ':''}${esc(H.name)}</b><br>El teléfono pide volver a dar permiso.</p><button class="btn big gym" onclick="reconectar()">Dar permiso</button>`;
  else h+=`<p class="okline">✓ Se guarda solo en 📁 ${esc(META.carpetaPadre&&META.carpetaPadre!==H.name?META.carpetaPadre+' / ':'')}${esc(H.name)}${META.carpetaTs?'<br><small style="color:var(--ink2);font-weight:400">Último guardado: '+horaRel(META.carpetaTs)+'</small>':''}</p><div class="row2"><button class="btn sec" onclick="escribirCarpeta(true)">Guardar ahora</button><button class="btn sec" onclick="elegirCarpeta()">Cambiar carpeta</button></div>`;
  if(META.carpetaErr)h+=`<p class="err">Último problema: ${esc(META.carpetaErr)}</p>`;
@@ -785,9 +956,9 @@ async function init(){render();
  if(NUEVA){try{const x=await conTiempo(idbGet('kv','db'),2500);if(x&&x.v){D=migrar(x);reindex();localStorage.setItem(LS,JSON.stringify(D));render()}else guardar()}catch(e){guardar()}}
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
- await initCarpeta();render();leerEnlaceDrive();if(driveOn()&&META.drivePend)programarDrive(1500)}
+ await initCarpeta();render();leerEnlaceDrive();if(driveOn()&&META.drivePend)programarDrive(1500);leerCompartido();if(driveOn())setTimeout(()=>{traerDot();impDeDrive()},1200)}
 function beaconDrive(){if(!driveOn()||!META.drivePend||DRV.subiendo)return;try{const b=JSON.stringify({secreto:META.driveKey,action:'save',data:D,hoy:hoy()});if(b.length<60000&&navigator.sendBeacon(META.driveUrl,b)){clearTimeout(DRV.timer);DRV.timer=null}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){beaconDrive()}if(document.visibilityState==='visible'&&driveOn()&&META.drivePend)programarDrive(1500);if(document.visibilityState==='hidden'&&PEND)escribirCarpeta(false);if(document.visibilityState==='visible'&&$('#shw').classList.contains('hidden'))render()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&driveOn()&&Date.now()-(DRV.dotTs||0)>60000)traerDot();if(document.visibilityState==='hidden'){beaconDrive()}if(document.visibilityState==='visible'&&driveOn()&&META.drivePend)programarDrive(1500);if(document.visibilityState==='hidden'&&PEND)escribirCarpeta(false);if(document.visibilityState==='visible'&&$('#shw').classList.contains('hidden'))render()});
 init();
 </script>
 </body>

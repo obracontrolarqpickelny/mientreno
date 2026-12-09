@@ -1,4 +1,4 @@
-/* Mi Entreno — animaciones de cada ejercicio: muñeco articulado + aparatos, en bucle de ~6,6 s.
+/* Mi Salud — animaciones de cada ejercicio: muñeco articulado + aparatos, en bucle de ~6,6 s.
    Coordenadas en un lienzo de 200 × 140 (viewBox 0 -6 200 140). Piso en y=126.
    Ángulos en grados: 0 = arriba, 90 = derecha (adelante en vista lateral), 180 = abajo, -90 = izquierda.
    Vistas: 's' lateral (mira a la derecha) · 'f' frente o espalda · 't' cenital (desde arriba) o de punta.        */
@@ -11,11 +11,11 @@ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 const len=v=>Math.hypot(v[0],v[1]);
 const uni=v=>{const k=len(v)||1;return [v[0]/k,v[1]/k]};
 const f1=n=>Math.round(n*10)/10;
-const C={F:'var(--fig)',B:'var(--figf)',M:'var(--gym)',EQ:'var(--eq)',PAD:'var(--pad)',PL:'var(--plate)',FL:'var(--fl)'};
+const C={F:'var(--fig)',B:'var(--figf)',M:'var(--mup)',EQ:'var(--eq)',PAD:'var(--pad)',PL:'var(--plate)',FL:'var(--fl)'};
 
 /* ---------- primitivas ---------- */
 const ln=(a,b,w,c)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const ci=(p,r,c)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${c}"/>`;
+const ci=(p,r,c,o)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${c}"${o?' stroke="var(--figo)" stroke-width=".7"':''}/>`;
 const pg=(ps,c,w)=>`<polygon points="${ps.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${c}" stroke="${c}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const el=(p,rx,ry,c,rot)=>`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${rx}" ry="${ry}" fill="${c}"${rot?` transform="rotate(${f1(rot)} ${f1(p[0])} ${f1(p[1])})"`:''}/>`;
 const rc=(x,y,w,h,c,r)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r??2}" fill="${c}"/>`;
@@ -68,32 +68,82 @@ function solve(P){const v=P.v||'s',J={v};const t=P.t||0,d=dir(t),n=[-d[1],d[0]];
 /* ---------- cuerpo ---------- */
 function pieS(k,a,ex,c){let s=uni(sub(a,k));let f=[s[1],-s[0]];if(ex){const r=ex*R;f=[f[0]*Math.cos(r)-f[1]*Math.sin(r),f[0]*Math.sin(r)+f[1]*Math.cos(r)]}return ln(ad(a,f,-2),ad(a,f,8),5,c)}
 function torsoPart(J,a,b,off,w,c){return ln(ad(ad(J.hp,J.d,L.tor*a),J.n,off),ad(ad(J.hp,J.d,L.tor*b),J.n,off),w,c)}
-function cuerpoS(J,g,P){const{F,B,M}=C;let s='';
- if(J.kf)s+=ln(J.hp,J.kf,10,B)+ln(J.kf,J.anf,8,B)+pieS(J.kf,J.anf,P.paf||P.pa||0,B);
- s+=ln(J.sh,J.ef,7,B)+ln(J.ef,J.hf,6,B)+ci(J.mano(J.hf,J.ef),3.2,B);
- s+=ln(J.hp,J.sh,15,F)+ci(J.hp,7.5,F);
+/* segmento con forma: más ancho en el origen, extremos redondeados; c2 = contorno */
+function sg(a,b,w1,w2,c,o){const v=uni(sub(b,a)),q=[-v[1],v[0]],r1=w1/2,r2=w2/2;const P=(p,k)=>f1(p[0]+q[0]*k)+','+f1(p[1]+q[1]*k);
+ return `<path d="M${P(a,r1)} L${P(b,r2)} A${f1(r2)},${f1(r2)} 0 0 0 ${P(b,-r2)} L${P(a,-r1)} A${f1(r1)},${f1(r1)} 0 0 0 ${P(a,r1)} Z" fill="${c}"${o?' stroke="var(--figo)" stroke-width=".7" stroke-linejoin="round"':''}/>`}
+/* zona exacta que trabaja (de musculos.js): principales del ejercicio que se está dibujando */
+let ZN=new Set();
+const zn=(...k)=>k.some(x=>ZN.has(x));
+/* franja sobre un hueso, corrida hacia un costado (lado: +1 hacia donde dobla la articulación) */
+function franja(a,b,hacia,lado,w,c){const v=uni(sub(b,a)),q=[-v[1],v[0]];const t=sub(hacia,a);const sg0=(t[0]*q[0]+t[1]*q[1])>=0?1:-1;const k=sg0*lado*1.6;
+ return ln(ad(ad(a,v,2.5),q,k),ad(ad(b,v,-2),q,k),w,c)}
+function torsoS(J,c){const T=L.tor*1;const pt=(f,o)=>ad(ad(J.hp,J.d,T*f),J.n,o);
+ const fr=[[0,6.6],[.3,5.6],[.55,6.6],[.75,8.4],[.92,6.6],[1.02,4.5]],bk=[[1.02,-5],[.9,-7],[.7,-7.4],[.45,-6.2],[.25,-6],[0,-7.4]];
+ const ps=[...fr.map(([f,o])=>pt(f,o)),...bk.map(([f,o])=>pt(f,o))];
+ return `<polygon points="${ps.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${c}" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>`}
+function cuerpoS(J,g,P){const{F,B,M}=C;let s='';const z=ZN.size>0;
+ if(J.kf)s+=sg(J.hp,J.kf,11,8.4,B)+sg(J.kf,J.anf,8.2,5.6,B)+pieS(J.kf,J.anf,P.paf||P.pa||0,B);
+ s+=sg(J.sh,J.ef,7.6,6,B)+sg(J.ef,J.hf,6.2,4.6,B)+ci(J.mano(J.hf,J.ef),3.2,B);
+ s+=torsoS(J,F)+ci(J.hp,7.2,F);
  const k=(P.ktor??1);
- if(g==='pecho')s+=torsoPart(J,.55*k,.9*k,3.5,8,M);
- if(g==='espalda')s+=torsoPart(J,.35*k,.9*k,-3.5,8,M);
- if(g==='abdomen')s+=torsoPart(J,.12*k,.55*k,3.5,7,M);
- if(g==='gluteos')s+=ci(ad(J.hp,J.n,-3.5),6.5,M);
- s+=ln(J.sh,J.hdc,6,F)+ci(J.hdc,L.hd,F)+ci(ad(ad(J.hdc,J.n,3.6),J.hd,1.2),1.3,C.FL);
- if(J.kn){s+=ln(J.hp,J.kn,10,g==='piernas'?M:F)+ln(J.kn,J.ann,8,g==='pantorrillas'?M:F)+pieS(J.kn,J.ann,P.pa||0,F);if(g==='gluteos')s+=ci(ad(J.hp,J.n,-3.5),6.5,M)}
- s+=ln(J.sh,J.en,7,g==='biceps'||g==='triceps'?M:F)+ln(J.en,J.hn,6,g==='antebrazos'?M:F)+ci(J.mano(J.hn,J.en),3.2,F);
- if(g==='hombros')s+=ci(J.sh,5.5,M);
+ if(z){
+  if(zn('pec_sup'))s+=torsoPart(J,.74*k,.95*k,4.6,6.5,M);
+  if(zn('pec_med'))s+=torsoPart(J,.6*k,.86*k,5.2,7.5,M);
+  if(zn('pec_inf'))s+=torsoPart(J,.5*k,.7*k,4.8,6.5,M);
+  if(zn('dorsal'))s+=torsoPart(J,.4*k,.82*k,-4.2,7.5,M);
+  if(zn('trap_med','romboides'))s+=torsoPart(J,.78*k,.98*k,-4.4,6,M);
+  if(zn('trap_sup'))s+=ln(ad(J.sh,J.d,-1),ad(J.sh,J.hd,4.5),5,M);
+  if(zn('lumbar'))s+=torsoPart(J,.08*k,.42*k,-4.4,5.5,M);
+  if(zn('abs_sup'))s+=torsoPart(J,.34*k,.58*k,4,6,M);
+  if(zn('abs_inf'))s+=torsoPart(J,.1*k,.36*k,3.6,6,M);
+  if(zn('oblicuos'))s+=torsoPart(J,.14*k,.55*k,.5,6,M);
+  if(zn('serrato'))s+=torsoPart(J,.55*k,.72*k,1.5,4,M);
+  if(zn('glut_may'))s+=ci(ad(ad(J.hp,J.n,-3.8),J.d,-.5),6.6,M);
+  if(zn('glut_med','tfl'))s+=ci(ad(ad(J.hp,J.n,-1.5),J.d,4),4.2,M);
+ }else{
+  if(g==='pecho')s+=torsoPart(J,.55*k,.9*k,3.5,8,M);
+  if(g==='espalda')s+=torsoPart(J,.35*k,.9*k,-3.5,8,M);
+  if(g==='abdomen')s+=torsoPart(J,.12*k,.55*k,3.5,7,M);
+  if(g==='gluteos')s+=ci(ad(J.hp,J.n,-3.5),6.5,M);
+ }
+ s+=sg(J.sh,J.hdc,6,5.4,F)+ci(J.hdc,L.hd,F,1)+ci(ad(ad(J.hdc,J.n,3.6),J.hd,1.2),1.3,C.FL);
+ if(J.kn){
+  const quad=z?zn('recto_fem','vasto_ext','vasto_int'):g==='piernas',isq=z&&zn('bicfem','semitend'),adu=z&&zn('aductores'),gem=z?zn('gastro_int','gastro_ext','soleo'):g==='pantorrillas',tib=z&&zn('tibial');
+  s+=sg(J.hp,J.kn,11,8.4,adu?M:F,1)+sg(J.kn,J.ann,8.2,5.6,F,1)+pieS(J.kn,J.ann,P.pa||0,F);
+  const atras=ad(J.ann,J.n,-4);if(quad)s+=franja(J.hp,J.kn,atras,-1,6.2,M);
+  if(isq)s+=franja(J.hp,J.kn,atras,1,6.2,M);
+  if(gem)s+=(()=>{const f=uni(sub(J.ann,J.kn));const pie=[f[1],-f[0]];return ln(ad(ad(J.kn,f,3),pie,-1.6),ad(ad(J.ann,f,-6),pie,-1.4),5.2,M)})();
+  if(tib){const f=uni(sub(J.ann,J.kn));const pie=[f[1],-f[0]];s+=ln(ad(ad(J.kn,f,3),pie,1.8),ad(ad(J.ann,f,-4),pie,1.5),3.4,M)}
+  if(!z&&g==='gluteos')s+=ci(ad(J.hp,J.n,-3.5),6.5,M);
+  if(z&&zn('glut_may'))s+=ci(ad(ad(J.hp,J.n,-3.8),J.d,-.5),6.6,M)}
+ const bi=z?zn('bic_largo','bic_corto','braquial'):g==='biceps',tri=z?zn('tri_largo','tri_lat','tri_med'):g==='triceps',ant=z?zn('flexores','extensores','braqrad'):g==='antebrazos';
+ s+=sg(J.sh,J.en,7.6,6,F,1)+sg(J.en,J.hn,6.2,4.6,F,1)+ci(J.mano(J.hn,J.en),3.2,F,1);
+ const hm=ad(J.hn,J.n,3);if(bi)s+=franja(J.sh,J.en,hm,1,4.6,M);
+ if(tri)s+=franja(J.sh,J.en,hm,-1,4.6,M);
+ if(ant)s+=ln(ad(J.en,uni(sub(J.hn,J.en)),2),ad(J.hn,uni(sub(J.en,J.hn)),2),4.4,M);
+ if(z){if(zn('delt_lat'))s+=ci(J.sh,4.8,M);if(zn('delt_ant'))s+=ci(ad(J.sh,J.n,2.4),4.2,M);if(zn('delt_post'))s+=ci(ad(J.sh,J.n,-2.4),4.2,M);if(zn('infraesp'))s+=torsoPart(J,.8*k,.95*k,-3,4,M)}
+ else if(g==='hombros')s+=ci(J.sh,5.5,M);
  return s}
-function cuerpoF(J,g,P){const{F,M}=C;let s='';const mc=k=>g===k?M:F;
- const pie=(k,a,sg)=>ln(a,ad(a,J.n,sg*3.5),5,F);
- if(J.kn){s+=ln(J.hpR,J.kn,10,mc('piernas'))+ln(J.kn,J.ann,8,mc('pantorrillas'))+pie(J.kn,J.ann,1)+ln(J.hpL,J.kf,10,mc('piernas'))+ln(J.kf,J.anf,8,mc('pantorrillas'))+pie(J.kf,J.anf,-1)}
- const tr=[J.shR,J.shL,ad(J.hpL,J.n,-1),ad(J.hpR,J.n,1)];s+=pg(tr,F,6);
- if(g==='gluteos')s+=ci(ad(J.hpR,J.n,-1),6,M)+ci(ad(J.hpL,J.n,1),6,M);
- if(g==='pecho'){s+=ln(ad(ad(J.sh,J.d,-7),J.n,2.5),ad(ad(J.sh,J.d,-7),J.n,8),8,M)+ln(ad(ad(J.sh,J.d,-7),J.n,-2.5),ad(ad(J.sh,J.d,-7),J.n,-8),8,M)}
- if(g==='espalda')s+=pg([ad(J.shR,J.d,-2),ad(J.shL,J.d,-2),ad(J.hp,J.d,8)],M,3);
- if(g==='abdomen')s+=ln(ad(J.hp,J.d,6),ad(J.hp,J.d,L.tor*(P.ktor??1)-14),10,M);
- s+=ln(J.sh,J.hdc,6,F)+ci(J.hdc,L.hd,F);
- const brazo=(a,e,h)=>ln(a,e,7,mc('biceps')===M||mc('triceps')===M?M:F)+ln(e,h,6,mc('antebrazos'))+ci(J.mano(h,e),3.2,F);
+function cuerpoF(J,g,P){const{F,M}=C;let s='';const z=ZN.size>0;const mc=(k,...m)=>(z?zn(...m):g===k)?M:F;
+ const pie=(k,a,sg0)=>ln(a,ad(a,J.n,sg0*3.5),5,F);
+ const pq=mc('piernas','recto_fem','vasto_ext','vasto_int','aductores','bicfem','semitend'),pp=mc('pantorrillas','gastro_int','gastro_ext','soleo','tibial');
+ if(J.kn){s+=sg(J.hpR,J.kn,11,8.4,pq,1)+sg(J.kn,J.ann,8.2,5.6,pp,1)+pie(J.kn,J.ann,1)+sg(J.hpL,J.kf,11,8.4,pq,1)+sg(J.kf,J.anf,8.2,5.6,pp,1)+pie(J.kf,J.anf,-1)}
+ const w=[ad(ad(J.hp,J.d,L.tor*.42*(P.ktor??1)),J.n,8.4),ad(ad(J.hp,J.d,L.tor*.42*(P.ktor??1)),J.n,-8.4)];
+ const tr=[J.shR,w[0],ad(J.hpR,J.n,1.4),ad(J.hpL,J.n,-1.4),w[1],J.shL];s+=pg(tr,F,6);
+ if(z?zn('glut_may','glut_med','tfl'):g==='gluteos')s+=ci(ad(J.hpR,J.n,-1),6,M)+ci(ad(J.hpL,J.n,1),6,M);
+ const pc=(o,w2)=>ln(ad(ad(J.sh,J.d,o),J.n,2.5),ad(ad(J.sh,J.d,o),J.n,8),w2,M)+ln(ad(ad(J.sh,J.d,o),J.n,-2.5),ad(ad(J.sh,J.d,o),J.n,-8),w2,M);
+ if(z){if(zn('pec_sup'))s+=pc(-5,5);if(zn('pec_med'))s+=pc(-8,6);if(zn('pec_inf'))s+=pc(-11,5);
+  if(zn('dorsal'))s+=pg([ad(J.shR,J.d,-4),ad(J.shL,J.d,-4),ad(J.hp,J.d,9)],M,3);
+  if(zn('trap_sup','trap_med','romboides'))s+=pg([ad(J.shR,J.d,-.5),ad(J.shL,J.d,-.5),ad(J.sh,J.d,-10)],M,3)+ln(J.sh,ad(J.sh,J.hd,4),5,M);
+  if(zn('lumbar'))s+=ln(ad(J.hp,J.d,3),ad(J.hp,J.d,12),6,M);
+  if(zn('abs_sup','abs_inf'))s+=ln(ad(J.hp,J.d,zn('abs_inf')?5:11),ad(J.hp,J.d,L.tor*(P.ktor??1)-(zn('abs_sup')?14:20)),8,M);
+  if(zn('oblicuos'))s+=ln(ad(ad(J.hp,J.d,6),J.n,6.5),ad(ad(J.hp,J.d,15),J.n,7),4,M)+ln(ad(ad(J.hp,J.d,6),J.n,-6.5),ad(ad(J.hp,J.d,15),J.n,-7),4,M)}
+ else{if(g==='pecho')s+=pc(-7,8);if(g==='espalda')s+=pg([ad(J.shR,J.d,-2),ad(J.shL,J.d,-2),ad(J.hp,J.d,8)],M,3);if(g==='abdomen')s+=ln(ad(J.hp,J.d,6),ad(J.hp,J.d,L.tor*(P.ktor??1)-14),10,M)}
+ s+=sg(J.sh,J.hdc,6,5.4,F)+ci(J.hdc,L.hd,F,1);
+ const ba=mc('biceps','bic_largo','bic_corto','braquial','tri_largo','tri_lat','tri_med')===M||(!z&&g==='triceps')?M:F,an=mc('antebrazos','flexores','extensores','braqrad');
+ const brazo=(a,e,h)=>sg(a,e,7.6,6,ba,1)+sg(e,h,6.2,4.6,an,1)+ci(J.mano(h,e),3.2,F,1);
  s+=brazo(J.shL,J.ef,J.hf)+brazo(J.shR,J.en,J.hn);
- if(g==='hombros')s+=ci(J.shR,5.5,M)+ci(J.shL,5.5,M);
+ if(z?zn('delt_ant','delt_lat','delt_post'):g==='hombros')s+=ci(J.shR,5.5,M)+ci(J.shL,5.5,M);
  return s}
 function cuerpoT(J,g,P){const{F,M}=C;let s='';const ang=Math.atan2(J.n[1],J.n[0])/R;
  if(P.cab==='atras')s+=ci(ad(J.hp,J.d,11),L.hd,F);
@@ -233,11 +283,13 @@ function cuadro(Dd,g,t){const st=estado(Dd,t);const P=pose(Dd,st.u);
  if(Dd.fx)Dd.fx(P,st.q);
  const J=solve(P);J.mu=P.mu;
  if(P.mu!=null){const fd=uni(sub(J.hn,J.en)),a=Math.atan2(fd[0],-fd[1])/R+(P.mu||0),v=dir(a);J.palma=ad(J.hn,v,5)}
+ ZN=Dd._zn||(Dd._zn=new Set(window.MU?MU.dePara('e_'+slug(Dd.nom),'')[0]:[]));
  const e=Dd.e?Dd.e(J,E,P):['',''];
  const body=J.v==='s'?cuerpoS(J,g,P):J.v==='t'?cuerpoT(J,g,P):cuerpoF(J,g,P);
  const mano=P.mu!=null?ln(J.hn,J.palma,4,C.F):'';
  const piso=(J.v==='t'&&P.cab!=='atras')?'':ln([6,PISO+1.5],[194,PISO+1.5],1.2,'var(--axis)').replace('<line','<line class="piso"');
- return {svg:piso+e[0]+body+mano+e[1],f:st.f}}
+ return {svg:OL+piso+e[0]+'<g filter="url(#anol)">'+body+mano+'</g>'+e[1],f:st.f}}
+const OL='<defs><filter id="anol" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius=".9" result="d"/><feFlood style="flood-color:var(--figo)"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
 
 const VB='0 -6 200 140';
 function tiene(id){return !!POR_ID[id]}

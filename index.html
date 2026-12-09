@@ -11,9 +11,11 @@
 <style>
 :root{--bg:#f2f3f6;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--axis:#c2c2c2;--body:#d6dae1;--sh:0 1px 3px rgba(0,0,0,.08);
 --gym:#2370cd;--gymL:#e4eefb;--dep:#d9581a;--depL:#fdece2;--pes:#00876c;--pesL:#ddf4ee;--sup:#6a4ce2;--supL:#ece8fc;
---okT:#006c10;--okB:#e3f6e6;--bad:#c8302f;--r:18px;--acc:var(--gym);--accL:var(--gymL)}
+--okT:#006c10;--okB:#e3f6e6;--bad:#c8302f;--r:18px;--acc:var(--gym);--accL:var(--gymL);
+--fig:#97a2b2;--figf:#c6cdd7;--eq:#334155;--pad:#64748b;--plate:#1e293b;--fl:#eef1f5}
 @media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--axis:#474747;--body:#3a3e46;--sh:none;
---gym:#338ced;--gymL:#132a48;--dep:#e76624;--depL:#3b1e0f;--pes:#00a888;--pesL:#0c2e27;--sup:#9887ef;--supL:#241c48;--okT:#53c556;--okB:#12301a;--bad:#eb6263}}
+--gym:#338ced;--gymL:#132a48;--dep:#e76624;--depL:#3b1e0f;--pes:#00a888;--pesL:#0c2e27;--sup:#9887ef;--supL:#241c48;--okT:#53c556;--okB:#12301a;--bad:#eb6263;
+--fig:#8b95a4;--figf:#4a515d;--eq:#c3ccd8;--pad:#7f8ea3;--plate:#dfe6ee;--fl:#1f2227}}
 body[data-tab=gym]{--acc:var(--gym);--accL:var(--gymL)}
 body[data-tab=dep]{--acc:var(--dep);--accL:var(--depL)}
 body[data-tab=peso]{--acc:var(--pes);--accL:var(--pesL)}
@@ -70,6 +72,19 @@ main{max-width:640px;margin:0 auto;padding:4px 14px 24px}
 .item small{display:block;color:var(--ink2);font-size:13.5px}
 .item .det{display:block;margin-top:3px;font-weight:600;font-size:15px}
 .item .ico{flex:none;width:46px;display:grid;place-items:center}
+.item .ico.anim{width:70px}
+.anmini{display:block;background:var(--fl);border-radius:10px;flex:none}
+.eth{flex:none;display:block}
+.anv{position:relative;background:var(--fl);border-radius:16px;overflow:hidden;margin:4px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.anv svg{display:block;width:100%;height:auto;max-height:240px}
+.anpaso{position:absolute;left:8px;top:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.anf{background:var(--card);color:var(--ink);font-weight:700;font-size:14px;line-height:1.25;padding:5px 11px;border-radius:99px;box-shadow:var(--sh)}
+.anpp{display:none;background:var(--card);color:var(--ink2);font-size:12.5px;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.anv.pausado .anpp{display:block}
+.anbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}.anbar i{display:block;height:100%;width:0;background:var(--gym)}
+.antip{font-size:14px;color:var(--ink2);margin:7px 2px 0}
+.anver{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:14px;background:var(--fl);color:var(--ink);font-weight:600;font-size:15px;padding:12px;margin:4px 0 6px}
+.lnk.anocu{padding:8px 6px 12px}
 .go{color:var(--ink2);font-size:24px;flex:none}
 .del{flex:none;border:0;background:var(--bg);width:42px;height:42px;border-radius:12px;font-size:18px}
 .dia{flex:none;width:50px;height:54px;border-radius:14px;background:var(--accL);display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -225,6 +240,7 @@ main>.toma{background:var(--card);box-shadow:var(--sh)}
 <div id="shw" class="shw hidden" onclick="if(event.target===this)cerrarSheet()"><div class="sh" id="sheet"></div></div>
 <div id="toast" class="toast"><span></span><button class="hidden"></button></div>
 <input type="file" id="fileRest" accept=".zip,.json,application/zip,application/json" class="hidden" onchange="archivoRestaurar(this)">
+<script src="anim.js"></script>
 <script>
 'use strict';
 const LS='mientreno_db_v1',LSUI='mientreno_ui_v1',LSMETA='mientreno_meta_v1';
@@ -304,6 +320,8 @@ reindex();
 function ej(id){return EJ[id]||{id,n:'(ejercicio borrado)',g:'otro',t:'peso'}}
 function dep(id){return DEP[id]||{id,n:'(deporte borrado)',e:'❔'}}
 function nomGrupo(g){return NG[g]||'Otro'}
+function tieneAnim(e){return !!(window.AN&&AN.tiene(e.id))}
+function icoEj(e,sz){return tieneAnim(e)?AN.mini(e.id,e.g,Math.round(sz*1.5)):icoGrupo(e.g,sz)}
 function guardar(){D._ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){toast('⚠️ No se pudo guardar: '+e.message)}idbSet('kv','db',D).catch(()=>{});programarCarpeta();programarDrive();marcarEstado()}
 
 let _idb;
@@ -323,7 +341,7 @@ let POST=[];
 function render(){if(!UI.tab)UI.tab='hoy';document.body.dataset.tab=UI.tab;$('#hfecha').textContent=cap(fLarga(hoy()));POST=[];let h;
  switch(UI.tab){case 'gym':h=vGym();break;case 'dep':h=vDep();break;case 'peso':h=vPeso();break;case 'sup':h=vSup();break;case 'resp':h=vResp();break;default:h=vHoy()}
  $('#main').innerHTML=h;$('#nav').innerHTML=NAV.map(([k,e,l])=>`<button class="${UI.tab===k?'on':''}" onclick="ir('${k}')"><span class="e">${e}</span>${l}</button>`).join('');
- POST.forEach(f=>f());pintarFotos();marcarEstado()}
+ POST.forEach(f=>f());pintarFotos();marcarEstado();window.AN&&AN.arrancar()}
 function ir(t){UI.tab=t;saveUI();render();window.scrollTo(0,0)}
 function seg(ops,v,fn){return `<div class="seg">${ops.map(([k,l])=>`<button class="${k===v?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`}
 function vacio(e,t,s){return `<div class="vacio"><div class="vg">${e}</div><b>${t}</b><span>${s}</span></div>`}
@@ -385,7 +403,7 @@ function vGym(){const v=UI.gymV||'entrenar';let h=seg([['entrenar','🏋️ Entr
 function vGymSesion(){const f=gymFecha();const s=sesionDe(f);const items=s?s.items:[];let h=fechaBar(f,'setGymFecha');
  if(items.length){const ser=items.reduce((a,i)=>a+i.s.length,0);const vol=items.reduce((a,i)=>a+i.s.reduce((b,x)=>b+(x.r||0)*(x.kg||0),0),0);
   h+=`<div class="stats3"><div><b>${items.length}</b><small>ejercicios</small></div><div><b>${ser}</b><small>series</small></div><div><b>${vol?fmt(vol,0):'–'}</b><small>kg movidos</small></div></div>`;
-  h+=items.map(it=>{const e=ej(it.ej);return `<div class="item" onclick="abrirSeries('${f}','${it.id}')"><div class="ico">${icoGrupo(e.g,48)}</div><div class="tx"><b>${esc(e.n)}</b><small>${esc(nomGrupo(e.g))}</small><span class="det">${esc(resumenSeries(it))}</span>${it.nota?`<small>📝 ${esc(it.nota)}</small>`:''}</div><button class="del" onclick="event.stopPropagation();borrarItem('${f}','${it.id}')" aria-label="Eliminar">🗑</button></div>`}).join('')}
+  h+=items.map(it=>{const e=ej(it.ej);return `<div class="item" onclick="abrirSeries('${f}','${it.id}')"><div class="ico${tieneAnim(e)?' anim':''}">${icoEj(e,46)}</div><div class="tx"><b>${esc(e.n)}</b><small>${esc(nomGrupo(e.g))}</small><span class="det">${esc(resumenSeries(it))}</span>${it.nota?`<small>📝 ${esc(it.nota)}</small>`:''}</div><button class="del" onclick="event.stopPropagation();borrarItem('${f}','${it.id}')" aria-label="Eliminar">🗑</button></div>`}).join('')}
  else h+=vacio('🏋️',f===hoy()?'Todavía no cargaste nada hoy':'No hay ejercicios cargados ese día','Tocá el botón azul, elegí el músculo y después el ejercicio.');
  h+=`<button class="btn big gym" onclick="abrirGrupos('${f}')">＋ Agregar ejercicio</button>`;
  if(s){h+=`<div class="card"><label class="lbl" style="margin-top:0">📝 Nota del día</label><textarea rows="2" placeholder="Cómo me sentí, molestias, etc." onblur="notaSesion('${f}',this.value)">${esc(s.nota||'')}</textarea></div><button class="lnk danger" onclick="borrarSesion('${f}')">Eliminar todo el entrenamiento de este día</button>`}
@@ -406,7 +424,7 @@ function valorProg(e,it){const s=it.s||[];const mx=k=>{const v=s.map(x=>x[k]).fi
 function vGymProg(){const u=usosEj();const ids=Object.keys(u);if(!ids.length)return vacio('📈','Todavía no hay datos','Cuando repitas ejercicios vas a ver acá cómo vas subiendo de peso.');
  const id=u[UI.gymProg]?UI.gymProg:null;
  if(!id){const L=ids.map(i=>({i,c:u[i].length,f:u[i].reduce((a,x)=>x.f>a?x.f:a,'')})).sort((a,b)=>b.f.localeCompare(a.f));
-  return `<p class="hint">Elegí un ejercicio para ver cómo fuiste avanzando.</p>`+L.map(x=>{const e=ej(x.i);return `<button class="item" onclick="setProg('${x.i}')"><div class="ico">${icoGrupo(e.g,44)}</div><div class="tx"><b>${esc(e.n)}</b><small>${plural(x.c,'vez','veces')} · última ${hace(x.f)}</small></div><span class="go">›</span></button>`}).join('')}
+  return `<p class="hint">Elegí un ejercicio para ver cómo fuiste avanzando.</p>`+L.map(x=>{const e=ej(x.i);return `<button class="item" onclick="setProg('${x.i}')"><div class="ico${tieneAnim(e)?' anim':''}">${icoEj(e,46)}</div><div class="tx"><b>${esc(e.n)}</b><small>${plural(x.c,'vez','veces')} · última ${hace(x.f)}</small></div><span class="go">›</span></button>`}).join('')}
  const e=ej(id);const L=u[id].sort((a,b)=>a.f.localeCompare(b.f));const pts=[];let meta=null;
  L.forEach(x=>{const v=valorProg(e,x.it);if(v.y!=null){pts.push({f:x.f,y:v.y});meta=meta||v}});
  meta=meta||{u:'',n:''};let rec=null;pts.forEach(p=>{if(!rec||p.y>=rec.y)rec=p});
@@ -418,8 +436,8 @@ function vGymProg(){const u=usosEj();const ids=Object.keys(u);if(!ids.length)ret
 
 /* hoja de ejercicios */
 let SH=null;
-function abrirSheet(html){const w=$('#shw');$('#sheet').innerHTML=html;if(w.classList.contains('hidden')){w.classList.remove('hidden');document.body.classList.add('noscroll');history.pushState({sheet:1},'')}$('#sheet').scrollTop=0;pintarFotos()}
-function setSheet(html){$('#sheet').innerHTML=html;$('#sheet').scrollTop=0;pintarFotos()}
+function abrirSheet(html){const w=$('#shw');$('#sheet').innerHTML=html;if(w.classList.contains('hidden')){w.classList.remove('hidden');document.body.classList.add('noscroll');history.pushState({sheet:1},'')}$('#sheet').scrollTop=0;pintarFotos();window.AN&&AN.arrancar()}
+function setSheet(html){$('#sheet').innerHTML=html;$('#sheet').scrollTop=0;pintarFotos();window.AN&&AN.arrancar()}
 let _popRes=null;
 function cerrarSheet(desdePop){const w=$('#shw');if(w.classList.contains('hidden'))return Promise.resolve();w.classList.add('hidden');document.body.classList.remove('noscroll');SH=null;
  if(!desdePop&&history.state&&history.state.sheet)return new Promise(r=>{_popRes=r;history.back();setTimeout(()=>{if(_popRes===r){_popRes=null;r()}},400)});return Promise.resolve()}
@@ -432,7 +450,7 @@ function htmlEjercicios(){const g=SH.g,f=SH.f;const s=sesionDe(f);const hechos={
  const lst=D.ejercicios.filter(e=>e.g===g&&!e.oculto).map((e,i)=>({e,i,u:ultimaVez(e.id,f)})).sort((a,b)=>((b.u?b.u.f:'').localeCompare(a.u?a.u.f:''))||a.i-b.i);
  let h=shHead(esc(nomGrupo(g)),'setSheet(shGrupos())')+`<div class="gsel">${icoGrupo(g,64)}</div>`;
  if(SH.edit){h+=`<p class="hint">Renombrá o sacá de la lista los que no usás. Lo que ya cargaste en el historial no se pierde.</p>`+D.ejercicios.filter(e=>e.g===g).map(e=>`<div class="erow"><div class="tx"><b style="${e.oculto?'opacity:.5;text-decoration:line-through':''}">${esc(e.n)}</b></div><button class="del" onclick="renombrarEj('${e.id}')" aria-label="Renombrar">✎</button><button class="del" onclick="ocultarEj('${e.id}')" aria-label="${e.oculto?'Mostrar':'Ocultar'}">${e.oculto?'👁':'🚫'}</button></div>`).join('')+`<button class="btn sec" onclick="SH.edit=false;setSheet(htmlEjercicios())">Listo</button>`;return h}
- h+=`<input class="buscar" placeholder="🔍 Buscar ejercicio" oninput="filtrarEj(this.value)"><div id="ejlist">${lst.map(({e,u})=>`<button class="erow${hechos[e.id]?' hecho':''}" data-n="${esc(norm(e.n))}" onclick="${hechos[e.id]?`abrirSeries('${f}','${hechos[e.id]}')`:`nuevoItem('${e.id}')`}"><div class="tx"><b>${esc(e.n)}</b><small>${hechos[e.id]?'✓ Ya cargado este día · tocá para cambiarlo':u?'Última vez: '+esc(resumenSeries(u.it))+' · '+hace(u.f):'Todavía no lo hiciste'}</small></div><span class="go">›</span></button>`).join('')}</div>`;
+ h+=`<input class="buscar" placeholder="🔍 Buscar ejercicio" oninput="filtrarEj(this.value)"><div id="ejlist">${lst.map(({e,u})=>`<button class="erow${hechos[e.id]?' hecho':''}" data-n="${esc(norm(e.n))}" onclick="${hechos[e.id]?`abrirSeries('${f}','${hechos[e.id]}')`:`nuevoItem('${e.id}')`}">${tieneAnim(e)?`<span class="eth">${AN.mini(e.id,e.g,66)}</span>`:''}<div class="tx"><b>${esc(e.n)}</b><small>${hechos[e.id]?'✓ Ya cargado este día · tocá para cambiarlo':u?'Última vez: '+esc(resumenSeries(u.it))+' · '+hace(u.f):'Todavía no lo hiciste'}</small></div><span class="go">›</span></button>`).join('')}</div>`;
  h+=`<button class="btn sec" onclick="shNuevoEj()">＋ Crear un ejercicio nuevo</button><button class="lnk" onclick="SH.edit=true;setSheet(htmlEjercicios())">✎ Renombrar u ocultar ejercicios de esta lista</button>`;return h}
 function filtrarEj(q){q=norm(q.trim());$$('#ejlist .erow').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none')}
 function renombrarEj(id){const e=EJ[id];const n=prompt('Nuevo nombre',e.n);if(!n||!n.trim())return;e.n=n.trim();guardar();setSheet(htmlEjercicios())}
@@ -442,6 +460,8 @@ function elegir(b){b.parentNode.querySelectorAll('button').forEach(x=>x.classLis
 function crearEj(){const n=$('#nen').value.trim();if(!n)return toast('Escribí el nombre');const g=$('#neg').value;const t=($('#net .on')||{}).dataset?.v||'peso';
  const ex=D.ejercicios.find(e=>norm(e.n)===norm(n)&&e.g===g);if(ex){ex.oculto=false;guardar();SH.g=g;return nuevoItem(ex.id)}
  const e={id:'e_'+slug(n)+'_'+uid().slice(-4),n,g,t,propio:true};D.ejercicios.push(e);reindex();guardar();SH.g=g;nuevoItem(e.id)}
+function anBox(e){return `<div id="anbox">`+(UI.anOcul?`<button class="anver" onclick="verAnim(1)">▶ Ver cómo se hace</button>`:AN.video(e.id,e.g)+`<button class="lnk anocu" onclick="verAnim(0)">Ocultar cómo se hace</button>`)+`</div>`}
+function verAnim(v){UI.anOcul=!v;saveUI();const b=$('#anbox');if(b&&SH&&SH.ej){b.outerHTML=anBox(ej(SH.ej));AN.arrancar()}}
 function nuevoItem(ejId){SH.ej=ejId;SH.item=null;setSheet(htmlSeries())}
 function abrirSeries(f,itemId){const s=sesionDe(f);const it=s&&s.items.find(i=>i.id===itemId);if(!it)return;const abierto=!$('#shw').classList.contains('hidden');
  if(!abierto)SH={tipo:'gym',f};SH.ej=it.ej;SH.item=itemId;if(abierto)setSheet(htmlSeries());else abrirSheet(htmlSeries())}
@@ -449,6 +469,7 @@ function defSeries(t){return t==='cardio'?[{min:30,km:null}]:t==='tiempo'?[{seg:
 function htmlSeries(){const e=ej(SH.ej);const s=sesionDe(SH.f);const it=SH.item&&s?s.items.find(i=>i.id===SH.item):null;const u=ultimaVez(e.id,SH.f);
  const series=it?it.s:u?u.it.s.map(x=>({...x})):defSeries(e.t);
  let h=shHead(esc(e.n),SH.g?'setSheet(htmlEjercicios())':null)+`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">${icoGrupo(e.g,50)}<div><b>${esc(nomGrupo(e.g))}</b><br><small style="color:var(--ink2)">${SH.f===hoy()?'Hoy':cap(fLarga(SH.f))}</small></div></div>`;
+ if(tieneAnim(e))h+=anBox(e);
  if(u)h+=`<div class="ultima">🕘 <b>La última vez</b> (${fCorta(u.f)}, ${hace(u.f)}):<br>${esc(resumenSeries(u.it))}${!it?'<br><small style="color:var(--ink2)">Ya te lo dejé cargado igual: cambiá solo lo que sea distinto.</small>':''}</div>`;
  h+=`<div id="series">${series.map((x,i)=>filaSerie(e.t,x,i)).join('')}</div><button class="btn sec" onclick="agregarSerie()">＋ Agregar serie</button>`;
  h+=`<label class="lbl">📝 Nota (opcional)</label><textarea id="exnota" rows="2" placeholder="Ej.: con agarre cerrado, me costó la última">${esc(it?it.nota||'':'')}</textarea>`;

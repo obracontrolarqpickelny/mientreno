@@ -1,4 +1,4 @@
-const CACHE='misalud-v6',FIG='misalud-fig-v1';
+const CACHE='misalud-v7',FIG='misalud-fig-v2';
 const BASE=['./','./index.html','./figuras.js','./musculos.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>caches.open(FIG)).then(async c=>{const L=await(await fetch('./fig/lista.json')).json();await c.addAll(L.map(x=>'./'+x))}).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==FIG&&k!=='compartido').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
     return}
   if(r.method!=='GET'||u.origin!==location.origin)return;
   // figuras de los ejercicios: no cambian, primero lo guardado
-  if(u.pathname.includes('/fig/')&&u.pathname.endsWith('.webp')){e.respondWith(caches.open(FIG).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
+  if(u.pathname.includes('/fig/')&&!u.pathname.endsWith('lista.json')){e.respondWith(caches.open(FIG).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
   e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})
     .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
 });

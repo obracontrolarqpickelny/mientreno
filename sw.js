@@ -1,4 +1,4 @@
-const CACHE='misalud-v8',FIG='misalud-fig-v3';
+const CACHE='misalud-v9',FIG='misalud-fig-v4';
 const BASE=['./','./index.html','./figuras.js','./musculos.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>caches.open(FIG)).then(async c=>{const L=await(await fetch('./fig/lista.json')).json();await c.addAll(L.map(x=>'./'+x))}).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==FIG&&k!=='compartido').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
